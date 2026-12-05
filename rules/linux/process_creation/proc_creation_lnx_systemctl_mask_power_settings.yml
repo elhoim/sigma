@@ -7,6 +7,7 @@ description: |
     This behavior can be associated with persistence or defense evasion, as it impairs normal system power operations to maintain long-term access or avoid termination of malicious activity.
 author: Milad Cheraghi, Nasreddine Bencherchali
 date: 2025-10-17
+modified: 2026-12-05
 references:
     - https://www.man7.org/linux/man-pages/man1/systemctl.1.html
     - https://linux-audit.com/systemd/faq/what-is-the-difference-between-systemctl-disable-and-systemctl-mask/
