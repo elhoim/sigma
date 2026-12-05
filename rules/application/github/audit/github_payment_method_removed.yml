@@ -6,6 +6,8 @@ description: |
     Removing the payment method can cause paid features and services such as GitHub Actions minutes, Advanced Security or seats to be suspended, and could be used by a threat actor to disrupt operations.
 references:
     - https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/audit-log-events-for-your-enterprise#payment_method
+    - https://docs.datadoghq.com/security/default_rules/def-000-cp5/
+    - https://detection.fyi/elastic/detection-rules/integrations/github/impact_github_payment_method_removed/
 author: elhoim
 date: 2026-10-15
 tags:
