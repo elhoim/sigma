@@ -6,7 +6,7 @@ description: |
     That character tells the Security Descriptor Propagator (SDProp) to stop re-applying the AdminSDHolder permissions to the Account Operators, Server Operators, Print Operators and/or Backup Operators groups. An attacker who holds rights on one of those groups can then grant themselves lasting permissions on it that SDProp would otherwise revert every hour, which is a stealthy domain persistence technique.
     Requires "Audit Directory Service Changes" with a SACL on the Directory Service object (CN=Directory Service,CN=Windows NT,CN=Services,CN=Configuration,...).
 references:
-    - https://www.cert.ssi.gouv.fr/uploads/guide-ad.html#dsheuristics_bad
+    - https://cert.cyber.gouv.fr/uploads/ad_checklist.html#vuln_dsheuristics_bad
     - https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-adts/e5899be4-862e-496f-9a38-33950617d2c5
     - https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-c--protected-accounts-and-groups-in-active-directory
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/persistence_sdprop_exclusion_dsheuristics.toml
