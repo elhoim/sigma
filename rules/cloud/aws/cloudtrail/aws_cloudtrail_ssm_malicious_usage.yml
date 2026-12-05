@@ -7,7 +7,7 @@ references:
     - https://github.com/elastic/detection-rules/blob/v8.6.0/rules/integrations/aws/initial_access_via_system_manager.toml
 author: jamesc-grafana
 date: 2024-07-11
-modified: 2025-12-08
+modified: 2026-12-05
 tags:
     - attack.execution
     - attack.t1651
