@@ -7,6 +7,7 @@ description: |
 references:
     - https://docs.python.org/3/library/codecs.html#text-transforms
     - https://www.elastic.co/security-labs/dprk-code-of-conduct
+    - https://ant.isi.edu/~hardaker/news/20220103-deobfuscating-python-malware/20220103-deobfuscating-python-malware.html
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/cross-platform/defense_evasion_encoding_rot13_python_script.toml
 author: elhoim
 date: 2026-11-10
