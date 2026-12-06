@@ -7,6 +7,7 @@ description: |
 references:
     - https://learn.microsoft.com/en-us/intune/configmgr/develop/core/understand/introduction-to-wbemtest
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules_building_block/execution_wmi_wbemtest.toml
+    - https://saulpanders.github.io/2025/01/20/lolbas-wbemtest.html
 author: elhoim
 date: 2026-11-10
 tags:
