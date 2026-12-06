@@ -7,6 +7,7 @@ description: |
     Changes performed from VPN or anonymising infrastructure are of particular interest.
 references:
     - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxjunkemailconfiguration?view=exchange-ps
+    - https://www.levelblue.com/blogs/spiderlabs-blog/scl-1-the-dangerous-side-of-safe-senders/
 author: elhoim
 date: 2026-10-15
 tags:

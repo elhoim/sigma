@@ -7,6 +7,7 @@ description: |
 references:
     - https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-logging-copilot-studio
     - https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry
+    - https://securitylabs.datadoghq.com/articles/copilot-studio-logging-gaps/
 author: elhoim
 date: 2026-10-15
 tags:
