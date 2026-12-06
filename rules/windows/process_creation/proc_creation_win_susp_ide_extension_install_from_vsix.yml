@@ -9,6 +9,7 @@ description: |
     VS Code and compatible editors (Cursor, VSCodium, Windsurf) use this command line to sideload extensions outside the marketplace. A sideloaded malicious extension runs arbitrary code every time the editor starts and gives persistence under the developer's account.
 references:
     - https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_install-from-a-vsix
+    - https://thehackernews.com/2026/04/researchers-uncover-73-fake-vs-code.html
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/cross-platform/persistence_suspicious_ide_extension_vsix_install.toml
 author: elhoim
 date: 2026-11-10
