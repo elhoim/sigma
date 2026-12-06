@@ -12,10 +12,9 @@ description: |
     Detects the Task Scheduler service (svchost.exe hosting the "Schedule" service) starting a scripting host, shell or other living-off-the-land binary whose command line references a user-writable folder such as a user profile, "ProgramData", "Windows\Temp", "Windows\Tasks", "PerfLogs" or "Intel".
     Malware commonly persists through a scheduled task that runs a script or DLL dropped in such a folder; legitimate tasks created by Windows and by installed software usually point at "Program Files" or "System32".
 references:
-    - https://www.elastic.co/security-labs/elastic-protects-against-data-wiper-malware-targeting-ukraine-hermeticwiper
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/persistence_suspicious_scheduled_task_runtime.toml
     - https://redcanary.com/threat-detection-report/techniques/scheduled-task/
-    - https://web.archive.org/web/20260818183031/https://redcanary.com/blog/threat-intelligence/gootloader/
+    - https://www.zscaler.com/blogs/cybersecurity-best-practices/gootloader
 author: elhoim
 date: 2026-11-09
 tags:
