@@ -10,6 +10,8 @@ description: |
     It is used by ClickFix-style lures that ask the victim to paste a one-liner into the Run dialog, and by loaders that stage their next command over DNS.
     The related rule covers nslookup TXT queries spawned by PowerShell; this rule covers the pure command shell pipeline.
 references:
+    - https://thehackernews.com/2026/02/microsoft-discloses-dns-based-clickfix.html
+    - https://www.malwarebytes.com/blog/news/2026/02/clickfix-added-nslookup-commands-to-its-arsenal-for-downloading-rats
     - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/dns_staging_detection_clickfix_inspired_nslookup_execution.yml
 author: elhoim
 date: 2026-11-10
