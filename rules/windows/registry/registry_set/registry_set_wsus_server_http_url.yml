@@ -6,11 +6,10 @@ description: |
     Clients that fetch updates from a WSUS server over HTTP can be targeted by man-in-the-middle tools such as wsuks or PyWSUS (e.g. combined with ARP spoofing), which serve a malicious update that executes a Microsoft-signed binary such as PsExec as SYSTEM.
     An attacker may also point the client at a rogue update server they control.
 references:
-    - https://github.com/NeffIsBack/wsuks
-    - https://github.com/GoSecure/pywsus
+    - https://github.com/NeffIsBack/wsuks/tree/61d250eec864a52e1837f22bb9324353efd0e7bf
+    - https://github.com/GoSecure/pywsus/tree/60c8b81bbe751ff11edf046776cba78347a8c7ff
     - https://learn.microsoft.com/en-us/windows/deployment/update/waas-wu-settings#configuring-automatic-updates-by-editing-the-registry
     - https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/deploy/2-configure-wsus#configure-ssl-on-the-wsus-server
-    - https://github.com/nettitude/SharpWSUS/blob/53b1a71754ef44118b3756dd9ff9b68fadd97fae/README.md
 author: elhoim
 date: 2026-10-15
 tags:
