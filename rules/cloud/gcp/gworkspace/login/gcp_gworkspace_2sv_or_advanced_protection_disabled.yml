@@ -6,6 +6,8 @@ description: |
     Adversaries who have compromised an account may weaken its authentication requirements to ease future access.
 references:
     - https://developers.google.com/workspace/admin/reports/v1/appendix/activity/login
+    - https://www.datadoghq.com/blog/google-workspace-detections/
+    - https://www.adaptivesecurity.com/blog/google-workspace-account-takeover
 author: elhoim
 date: 2026-10-15
 tags:
