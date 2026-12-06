@@ -7,6 +7,7 @@ description: |
     The default values are only written by the operating system, so a write by another process could be an attempt to get a DLL loaded by a large number of processes.
 references:
     - https://www.hexacorn.com/blog/2015/09/12/beyond-good-ol-run-key-part-32/
+    - http://redplait.blogspot.com/2011/04/rpc-extensions.html
 author: elhoim
 date: 2026-11-12
 tags:
