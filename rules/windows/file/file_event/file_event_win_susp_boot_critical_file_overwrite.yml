@@ -8,6 +8,8 @@ description: |
 references:
     - https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/windows-boot-issues-troubleshooting
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/impact_mod_critical_os_files.toml
+    - https://medium.com/@ckant/aurawiper-reverse-engineering-a-destructive-windows-wiper-9ef921a4959d
+    - https://thehackernews.com/2026/07/new-gigawiper-windows-backdoor-bundles.html
 author: elhoim
 date: 2026-11-09
 tags:
