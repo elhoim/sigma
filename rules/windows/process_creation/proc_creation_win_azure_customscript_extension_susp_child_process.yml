@@ -10,6 +10,7 @@ description: |
 references:
     - https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/custom-script-windows
     - https://pwnedlabs.io/blog/diving-deep-into-azure-vm-attack-vectors
+    - https://www.netspi.com/blog/technical-blog/cloud-pentesting/attacking-azure-with-custom-script-extensions/
     - https://www.sysdig.com/blog/the-expendable-extension-name-azure-vmaccess-naming-chaos-password-resets-and-a-detection-gap
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_azure_customscript_extension_suspicious_descendant.toml
 author: elhoim
