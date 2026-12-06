@@ -7,6 +7,8 @@ description: |
 references:
     - https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutGroupPolicy.html
     - https://docs.aws.amazon.com/IAM/latest/APIReference/API_AttachGroupPolicy.html
+    - https://rhinosecuritylabs.com/aws/aws-privilege-escalation-methods-mitigation/
+    - https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-privilege-escalation/aws-iam-privesc/index.html
 author: elhoim
 date: 2026-10-15
 tags:

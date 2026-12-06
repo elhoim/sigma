@@ -7,7 +7,6 @@ description: |
 references:
     - https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteLogGroup.html
     - https://www.systemshardening.com/articles/observability/cloud-audit-log-tampering-detection/
-    - https://www.awsforensics.com/en/blog/cloudtrail-stoplogging-guardduty-disabled
     - https://aws-samples.github.io/threat-technique-catalog-for-aws/Techniques/T1562.008.html
 author: elhoim
 date: 2026-10-15

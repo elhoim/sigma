@@ -7,7 +7,7 @@ description: |
 references:
     - https://docs.aws.amazon.com/servicequotas/2019-06-24/apireference/API_RequestServiceQuotaIncrease.html
     - https://aws-samples.github.io/threat-technique-catalog-for-aws/Techniques/T1496.A007.html
-    - https://www.sysdig.com/blog/llmjacking-stolen-cloud-credentials-used-in-new-ai-attack
+    - https://builder.aws.com/content/3L46nstDkaMViq29txyrUnCZZOD/bedrock-llmjacking-part-1-incident-response-for-aws-partners
 author: elhoim
 date: 2026-10-15
 tags:
