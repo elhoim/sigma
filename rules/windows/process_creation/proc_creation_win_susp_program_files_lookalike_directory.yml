@@ -6,6 +6,7 @@ description: |
     Attackers create such look-alike folders because detection logic and application allow-lists often trust anything under "Program Files"; a low-privileged user can create them anywhere outside the protected roots.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_masquerading_trusted_directory.toml
+    - https://www.zerosalarium.com/2025/01/path-masquerading-hide-in-plain-sight.html
 author: elhoim
 date: 2026-11-10
 tags:
