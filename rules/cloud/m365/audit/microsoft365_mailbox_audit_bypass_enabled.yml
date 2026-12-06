@@ -6,6 +6,7 @@ description: |
     Mailbox actions performed by an account with audit bypass enabled are not logged, which adversaries may abuse to access mailboxes without leaving traces.
 references:
     - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-mailboxauditbypassassociation?view=exchange-ps
+    - https://www.techtarget.com/news/Mandiant-Microsoft-365-the-Holy-Grail-for-nation-state-hackers/838907/
 author: elhoim
 date: 2026-10-15
 tags:
