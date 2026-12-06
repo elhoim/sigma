@@ -7,7 +7,7 @@ description: |
 references:
     - https://developer.okta.com/docs/reference/api/event-types/
     - https://trustedsec.com/blog/okta-for-red-teamers
-    - https://www.varonis.com/blog/okta-attack-vectors
+    - https://pushsecurity.com/blog/oktajacking
 author: elhoim
 date: 2026-10-15
 tags:
