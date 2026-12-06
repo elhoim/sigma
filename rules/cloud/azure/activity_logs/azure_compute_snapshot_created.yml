@@ -10,7 +10,8 @@ description: |
 references:
     - https://learn.microsoft.com/en-us/rest/api/compute/snapshots/create-or-update
     - https://learn.microsoft.com/en-us/azure/role-based-access-control/permissions/compute#microsoftcompute
-    - https://web.archive.org/web/20250617020217/https://www.secura.com/services/information-technology/vapt/what-can-be-pentested/cloud-pentesting/how-to-extract-azure-secrets-as-a-backup-user
+    - https://cybersecurity.bureauveritas.com/services/information-technology/pentesting-services/what-can-be-pentested/cloud-pentesting/how-to-extract-azure-secrets-as-a-backup-user
+    - https://h3ll-ka1ser.gitbook.io/boot2root/cloud-penetration-testing/microsoft-azure/data-extraction-from-vms/disk-export-and-snapshot-export-features
     - https://securitylabs.datadoghq.com/cloud-security-atlas/attacks/stealing-virtual-machine-disk-url-sharing
 author: elhoim
 date: 2026-10-15
