@@ -7,6 +7,7 @@ description: |
     The behaviour is also common in logon and installation scripts, which makes this rule a starting point for threat hunting.
 references:
     - https://www.hexacorn.com/blog/2015/03/13/beyond-good-ol-run-key-part-29/
+    - https://www.hexacorn.com/blog/2018/02/09/beyond-good-ol-run-key-part-72/
 author: elhoim
 date: 2026-11-12
 tags:
