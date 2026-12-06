@@ -7,7 +7,7 @@ description: |
     Adversaries abuse "systemd-run" to execute commands as a systemd service or to schedule recurring execution without touching crontab or unit files on disk.
 references:
     - https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html
-    - https://gtfobins.github.io/gtfobins/systemd-run/
+    - https://gtfobins.org/gtfobins/systemd-run/
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1053.006/T1053.006.md
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1569.003/T1569.003.md
 author: elhoim
