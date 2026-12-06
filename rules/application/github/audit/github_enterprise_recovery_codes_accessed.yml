@@ -9,6 +9,7 @@ references:
     - https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/managing-recovery-codes-for-your-enterprise
     - https://bounty.github.com/researchers/yasinS.html
     - http://blog.intothesymmetry.com/2017/05/cross-origin-brute-forcing-of-saml-and.html
+    - https://dxrf.com/blog/2026/02/10/detecting-bad-actors-github-audit-log/
 author: elhoim
 date: 2026-10-15
 tags:

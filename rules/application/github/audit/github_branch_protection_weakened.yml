@@ -10,7 +10,8 @@ references:
     - https://socket.dev/blog/hardening-github-actions-against-insider-threats
     - https://github.com/synacktiv/nord-stream/blob/06d9ae0851d2eb6dd6f16b5a9dd7138bb29c4e03/nordstream/cicd/github.py#L318-L340
     - https://www.synacktiv.com/publications/cicd-secrets-extraction-tips-and-tricks
-    - https://www.githubforensics.com/en/blog/branch-protection-ruleset-tampering
+    - https://nhimg.org/github-audit-log-detection-guide
+    - https://dxrf.com/blog/2026/02/10/detecting-bad-actors-github-audit-log/
 author: elhoim
 date: 2026-10-15
 tags:
