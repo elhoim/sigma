@@ -9,7 +9,7 @@ description: |
     Deno is a signed, legitimate developer tool that threat actors bring along as a "bring your own runtime" loader: the LeakNet ransomware operator and ClickFix campaigns launch "deno.exe -A data:application/javascript;base64,..." from VBS or PowerShell to run a C2 loader entirely in memory.
     This rule complements the file_event rule that watches Deno's remote module cache: it fires on the process creation itself, before any file is written.
 references:
-    - https://reliaquest.com/blog/threat-spotlight-casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat
+    - https://reliaquest.com/threat-research/threat-report/casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat/
     - https://taggart-tech.com/evildeno/
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_susp_javascript_via_deno.toml
     - https://docs.deno.com/runtime/fundamentals/modules/
