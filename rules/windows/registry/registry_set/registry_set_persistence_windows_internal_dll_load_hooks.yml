@@ -2,8 +2,12 @@ title: Potential Persistence Via Windows Internal DLL Load Hook Registry Values
 id: 7970e526-62d6-4b18-be33-906da1e0648e
 status: experimental
 description: |
-    Detects the creation or modification of registry values that make a Windows component load an arbitrary library and that are either undocumented test hooks or rarely changed settings.
-    Covered values: "TestAggregatorDll" and "TestUndockedAggregatorDll" under "Diagnostics\DiagTrack\TestHooks" (loaded by "AggregatorHost.exe" at system start), "AdmParseLibrary" under "Group Policy\Test" (loaded when administrative templates are parsed), "GPExtensionDLL" of the Windows Firewall service "mpssvc" (loaded by "fwpolicyiomgr.dll"), "PeerdistDllName" of the BranchCache client when it is not "peerdist.dll", the "Internet Settings\LUI" error dialog handlers of "wininet.dll" when they differ from the default "wininetlui.dll" entry, and a library registered under "MSDTC\XADLL" from a user writable or remote location.
+    Detects the creation or modification of registry values that make a Windows component load an arbitrary library.
+    These values are either undocumented test hooks or rarely changed settings.
+    Covered values are "TestAggregatorDll" and "TestUndockedAggregatorDll" under "Diagnostics\DiagTrack\TestHooks" (loaded at system start) and "AdmParseLibrary" under "Group Policy\Test" (loaded when administrative templates are parsed).
+    Also covered are "GPExtensionDLL" of the Windows Firewall service "mpssvc" (loaded by "fwpolicyiomgr.dll") and "PeerdistDllName" of the BranchCache client when it is not "peerdist.dll".
+    The "Internet Settings\LUI" error dialog handlers of "wininet.dll" are covered when they differ from the default "wininetlui.dll" entry.
+    A library registered under "MSDTC\XADLL" is covered when it sits in a user writable or remote location.
     The test hook values do not exist on a default installation. All of them result in a DLL being loaded into a signed Microsoft process, mostly with SYSTEM rights.
 references:
     - https://www.hexacorn.com/blog/2022/01/22/beyond-good-ol-run-key-part-137/
