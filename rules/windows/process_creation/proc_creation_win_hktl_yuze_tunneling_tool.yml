@@ -5,7 +5,8 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects the execution of Yuze, a lightweight open-source SOCKS5 tunneling and port forwarding tool, either by its binary or DLL name and "RunYuze" export loaded through rundll32, or by its characteristic "reverse", "proxy" and "fwd" sub-command syntax.
+    Detects the execution of Yuze, a lightweight open-source SOCKS5 tunneling and port forwarding tool.
+    Matches its binary or DLL name, its "RunYuze" export loaded through rundll32, or its characteristic "reverse", "proxy" and "fwd" sub-command syntax.
     Yuze was used by the Warlock ransomware operators after web shell deployment to proxy command and control traffic and pivot into the internal network.
 references:
     - https://www.trendmicro.com/en_us/research/26/c/dissecting-a-warlock-attack.html
