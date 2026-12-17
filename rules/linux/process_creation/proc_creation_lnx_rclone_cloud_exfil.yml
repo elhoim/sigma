@@ -5,7 +5,8 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects "rclone" copying, syncing or moving data with command line options commonly seen in data theft operations, such as an explicit configuration file, disabled certificate checks, tuned parallel transfers or well-known cloud storage providers abused for exfiltration.
+    Detects "rclone" copying, syncing or moving data with command line options commonly seen in data theft operations.
+    These options include an explicit configuration file, disabled certificate checks, tuned parallel transfers or well-known cloud storage providers abused for exfiltration.
     Ransomware affiliates and other threat actors routinely use rclone to exfiltrate data to cloud storage before encryption.
 references:
     - https://rclone.org/commands/rclone_copy/
