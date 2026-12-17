@@ -2,7 +2,9 @@ title: Remcos RAT Registry Persistence And Licence Key
 id: 95672800-dad0-43ff-a668-4c249df12062
 status: experimental
 description: |
-    Detects registry values written by the Remcos remote access trojan: its autorun entry named "Remcos" or "Rmc-<6 characters>" under the CurrentVersion\Run or Policies\Explorer\Run key, and the "licence" value it stores under its "Software\Remcos-<id>" or "Software\Rmc-<id>" configuration key.
+    Detects registry values written by the Remcos remote access trojan.
+    This covers its autorun entry, named "Remcos" or "Rmc-<6 characters>", under the CurrentVersion\Run or Policies\Explorer\Run key.
+    It also covers the "licence" value stored under its "Software\Remcos-<id>" or "Software\Rmc-<id>" configuration key.
     Remcos is a commodity RAT distributed through phishing campaigns and loaders; the default builder keeps these registry names, so they identify an infection even when the executable is packed or renamed.
 references:
     - https://any.run/malware-trends/remcos
