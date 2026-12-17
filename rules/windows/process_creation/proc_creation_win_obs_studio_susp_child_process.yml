@@ -4,7 +4,8 @@ status: experimental
 description: |
     Detects OBS Studio ("obs64.exe" or "obs32.exe") starting a command shell, a script host or a proxy execution binary.
     OBS Studio loads the Lua and Python scripts registered in the scene collection of the user profile each time it starts.
-    A script can run arbitrary programs, public scripts exist that start a list of applications together with OBS.
+    A script can run arbitrary programs.
+    Public scripts exist that start a list of applications together with OBS.
     An attacker can register such a script to execute commands whenever the user opens OBS Studio.
     OBS itself only starts its own helper executables.
 references:
