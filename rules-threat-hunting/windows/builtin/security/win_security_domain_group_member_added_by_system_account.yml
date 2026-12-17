@@ -11,6 +11,7 @@ description: |
     Hypothesis: a process running as SYSTEM on the domain controller changed a group membership; confirm it with the process created as SYSTEM on that domain controller at the same time (Security 4688 or Sysmon process creation) and with later logons of the added MemberSid.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/persistence_group_modification_by_system.toml
+    - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4728
 author: elhoim
 date: 2026-11-10
 tags:
