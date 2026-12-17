@@ -2,7 +2,9 @@ title: Suspicious Global Socket Or QSocket Netcat Execution - Linux
 id: 7c8aeb89-3bdd-4965-b8e0-3823b2889f34
 status: experimental
 description: |
-    Detects the execution of the Global Socket (gs-netcat) or QSocket (qs-netcat, qs-lite, qs-proxy) tools, either by their default binary names or, when renamed, by their characteristic command line of a shared secret (-s) combined with the listen (-l) and interactive (-i) options.
+    Detects the execution of the Global Socket (gs-netcat) or QSocket (qs-netcat, qs-lite, qs-proxy) tools.
+    Matches the default binary names or, when the binary is renamed, its characteristic command line.
+    That command line combines a shared secret (-s) with the listen (-l) and interactive (-i) options.
     These tools connect two hosts behind NAT or a firewall through a public relay network using only a shared secret, and provide interactive reverse shells, port forwarding and file transfer without any listening port.
 references:
     - https://github.com/hackerschoice/gsocket/blob/95f814d46a713c024bc79ba7a816fd4cdb0d624a/README.md
