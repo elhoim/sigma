@@ -5,7 +5,13 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects the execution of self-hosted TCP, SOCKS and WebSocket tunnelling tools by their image name combined with their forwarding arguments, or by the arguments alone when they are distinctive enough: GOST ("-L" with rtcp:// or rudp:// listeners, "-F" with relay+ or socks5+ forward chains such as relay+tls://), wstunnel ("client"/"server" with a ws:// or wss:// endpoint), bore ("local ... --to"), Shootback ("slaver.py -m ... -t" and "master.py -m ... -c") and FRP started with a TOML, YAML or frps INI configuration, which the existing FRP rule does not match when the binary is renamed.
+    Detects the execution of self-hosted TCP, SOCKS and WebSocket tunnelling tools.
+    Most tools are matched by their image name combined with their forwarding arguments, others by distinctive arguments alone.
+    GOST is matched with "-L" and rtcp:// or rudp:// listeners, or "-F" and relay+ or socks5+ forward chains such as relay+tls://.
+    Wstunnel is matched with "client" or "server" and a ws:// or wss:// endpoint.
+    Bore is matched with "local ... --to".
+    Shootback is matched with "slaver.py -m ... -t" or "master.py -m ... -c".
+    FRP is matched when started with a TOML, YAML or frps INI configuration, which the existing FRP rule does not match when the binary is renamed.
     These tools forward internal services to a server controlled by the operator and are used by numerous intrusion sets (Cadet Blizzard, MirrorFace, Octo Tempest, MuddyWater, Volt Typhoon) to reach RDP, SMB or SSH inside the victim network.
 references:
     - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/gost.md
