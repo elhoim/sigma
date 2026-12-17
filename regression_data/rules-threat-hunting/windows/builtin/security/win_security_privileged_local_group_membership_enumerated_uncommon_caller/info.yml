@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: 0202aae5-5cb5-4aa9-988a-d3eb5a7aec73
-      title: Privileged Local Group Membership Enumerated By Uncommon Caller Process
+      title: Potential Privileged Local Group Membership Enumeration By Uncommon Caller Process
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
