@@ -5,8 +5,12 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects the command line clients of overlay VPN / mesh networking products being used to enrol the host into a network or to expose it: Tailscale with a pre-authentication key, a custom login server, the SSH server option or the "serve"/"funnel" subcommands, NetBird "up" or "login" with a setup key or a custom management URL, and ZeroTier "join".
-    Intruders (Scattered Spider/Octo Tempest, Handala, ransomware affiliates) install these legitimate clients and join the host to a network they control, which gives them a persistent, NAT-traversing route into the environment that looks like ordinary VPN traffic. An unattended enrolment with a key on the command line, outside the organisation's own deployment tooling, is the notable event.
+    Detects the command line clients of overlay VPN / mesh networking products being used to enrol the host into a network or to expose it.
+    This covers Tailscale with a pre-authentication key, a custom login server, the SSH server option or the "serve"/"funnel" subcommands.
+    It also covers NetBird "up" or "login" with a setup key or a custom management URL, and ZeroTier "join".
+    Intruders (Scattered Spider/Octo Tempest, Handala, ransomware affiliates) install these legitimate clients and join the host to a network they control.
+    This gives them a persistent, NAT-traversing route into the environment that looks like ordinary VPN traffic.
+    An unattended enrolment with a key on the command line, outside the organisation's own deployment tooling, is the notable event.
 references:
     - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/tailscale.md
     - https://github.com/LOTTunnels/LOTTunnels.github.io/blob/d6fc42602ff543595b49b6f735f1e353be66bc35/_lottunnels/Binaries/netbird.md
