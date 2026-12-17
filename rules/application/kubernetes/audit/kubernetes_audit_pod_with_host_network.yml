@@ -1,4 +1,4 @@
-title: Kubernetes Pod With hostNetwork Created
+title: Potential Kubernetes Pod With hostNetwork Created
 id: eea0eea2-4fe1-4475-8b60-8b9aac1c1f33
 related:
     - id: c5cd1b20-36bb-488d-8c05-486be3d0cb97
@@ -9,7 +9,7 @@ description: |
     A pod with hostNetwork can sniff traffic on the node, reach services bound to the node's loopback interface and bypass network policies, which attackers can abuse to escalate privileges or move from the container to the node.
 references:
     - https://kubernetes.io/docs/concepts/security/pod-security-standards/
-    - https://www.elastic.co/guide/en/security/current/kubernetes-pod-created-with-hostnetwork.html
+    - https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/integrations/kubernetes/privilege_escalation_pod_created_with_hostnetwork
     - https://bishopfox.com/blog/kubernetes-pod-privilege-escalation
     - https://orca.security/resources/blog/controller-creating-pods-with-hostnetwork-enabled
 author: elhoim
