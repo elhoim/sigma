@@ -2,8 +2,13 @@ title: Potential C2 Channel Setup - Free SSL Certificate Provider Resolved By Na
 id: 92346402-b1c4-4ae4-804f-5928f275caf1
 status: experimental
 description: |
-    Detects a DNS query for a free SSL certificate provider domain (letsencrypt.org, zerossl.com, sslforfree.com, freessl.org) issued by a native Windows binary located in System32, SysWOW64, the .NET Framework folders, explorer.exe or notepad.exe, excluding the service host that legitimately validates certificates.
-    Native Windows utilities have no reason to contact a certificate authority's web or ACME endpoints; malware that obtains or validates a free certificate for its encrypted command and control channel, or that is injected into or masquerading as a system binary, produces this lookup.
+    Detects a DNS query for a free SSL certificate provider domain by a native Windows binary.
+    The domains are letsencrypt.org, zerossl.com, sslforfree.com and freessl.org.
+    Native binaries are those in System32, SysWOW64 and the .NET Framework folders, plus explorer.exe and notepad.exe.
+    The service host is excluded because it legitimately validates certificates.
+    Native Windows utilities have no reason to contact a certificate authority's web or ACME endpoints.
+    Malware that obtains or validates a free certificate for its encrypted command and control channel produces this lookup.
+    So does malware that is injected into or masquerades as a system binary.
 references:
     - https://letsencrypt.org/docs/
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/command_and_control_encrypted_channel_freesslcert.toml
