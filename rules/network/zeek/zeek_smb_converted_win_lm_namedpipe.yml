@@ -9,6 +9,7 @@ description: |
     Newly observed pipes may indicate lateral movement or remote execution using named pipes.
 references:
     - https://twitter.com/menasec1/status/1104489274387451904
+    - https://huntbook.predefender.com/part-5/named-pipes/
 author: Samir Bousseaden, @neu5ron, Tim Shelton
 date: 2020-04-02
 modified: 2026-11-05
@@ -59,5 +60,5 @@ detection:
               - '\MsFteWds'
     condition: selection and not 1 of filter_main_*
 falsepositives:
-    - Update the excluded named pipe to filter out any newly observed legit named pipe
+    - Legitimate administration or management tools that use a named pipe missing from the exclusion list
 level: high
