@@ -2,7 +2,8 @@ title: Taskbar Pinned Shortcut Or Jump List File Written By Uncommon Process
 id: e9532b8a-d71e-479c-9137-3f2f332a11fb
 status: experimental
 description: |
-    Detects the creation or replacement of a shortcut in the "User Pinned\TaskBar" folder by a process other than the Windows shell and common browser installers, and the creation of Jump List files ("AutomaticDestinations" and "CustomDestinations") by a script host or a proxy execution binary.
+    Detects the creation or replacement of a shortcut in the "User Pinned\TaskBar" folder by a process other than the Windows shell and common browser installers.
+    Also detects the creation of Jump List files ("AutomaticDestinations" and "CustomDestinations") by a script host or a proxy execution binary.
     Pinned taskbar shortcuts and Jump List entries are ordinary shell links that the user clicks every day. An attacker can replace the target of a pinned application or add a task to a Jump List so that his program is started together with, or instead of, the expected application, a persistence that depends on user interaction and creates no autostart entry.
     Windows offers no supported interface for a program to pin itself, so a direct write to these locations by an unexpected process is worth a review of the shortcut target.
 references:
