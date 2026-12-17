@@ -2,7 +2,9 @@ title: Potential Privileged Domain Security Group Manipulation
 id: 7e8d84d4-2353-405a-8e02-826f3062143d
 status: experimental
 description: |
-    Detects changes to the attributes of the "Domain Admins", "Enterprise Admins" or "Schema Admins" security-enabled global or universal groups (event IDs 4737 and 4755), for example a rename, a change of group type or scope, or the modification of its SID history.
+    Detects changes to the attributes of the "Domain Admins", "Enterprise Admins" or "Schema Admins" groups.
+    The events are 4737 (security-enabled global group changed) and 4755 (security-enabled universal group changed).
+    Examples are a rename, a change of group type or scope, or a modification of the SID history.
     These groups are rarely modified, and adversaries may alter them to hide or establish privileged access in the domain.
 references:
     - https://www.ultimatewindowssecurity.com/securitylog/encyclopedia/event.aspx?eventID=4737
