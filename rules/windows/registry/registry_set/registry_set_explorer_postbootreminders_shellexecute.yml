@@ -3,8 +3,10 @@ id: d69a88c9-d37f-4be6-a4bf-d62b275f8d06
 status: experimental
 description: |
     Detects the creation of a "ShellExecute" value under the Explorer "PostBootReminders" registry key.
-    Each subkey of that key describes a notification balloon that the shell displays at the next logon and then deletes, and the "ShellExecute" value holds the program that is started when the user clicks the balloon.
-    An attacker can add such an entry in the user hive in order to get a program executed after the next logon, in a way that looks like a system notification.
+    Each subkey of that key describes a notification balloon that the shell displays at the next logon and then deletes.
+    The "ShellExecute" value holds the program that is started when the user clicks the balloon.
+    An attacker can add such an entry in the user hive to get a program executed after the next logon.
+    The execution looks like the result of a system notification.
 references:
     - https://www.hexacorn.com/blog/2016/09/24/beyond-good-ol-run-key-part-46/
 author: elhoim
