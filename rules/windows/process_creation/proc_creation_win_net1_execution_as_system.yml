@@ -5,7 +5,8 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects "net1.exe" (the worker binary behind net.exe account, group and session commands) running with the System integrity level or under the LOCAL SYSTEM account, when it was not started by "net.exe" and is not managing a service ("start"/"stop") or activating an account.
+    Detects "net1.exe" (the worker binary behind net.exe account, group and session commands) running with the System integrity level or under the LOCAL SYSTEM account.
+    Excludes runs started by "net.exe" and runs that only manage a service ("start"/"stop") or activate an account.
     Interactive administrators run net commands at high integrity through net.exe; a direct net1.exe invocation as SYSTEM typically comes from a service, scheduled task or exploit payload performing account and group discovery after privilege escalation. The whoami.exe half of this behaviour is covered by the related rule.
 references:
     - https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control
