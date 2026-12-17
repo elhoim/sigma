@@ -3,8 +3,11 @@ id: f3c20d48-d6f9-4d0b-9747-5418c6c16d55
 status: experimental
 description: |
     Detects the execution of "rundll32.exe" with the "UserInstStubWrapper" or "UserUnInstStubWrapper" export of "advpack.dll" or "ieadvpack.dll".
-    The export takes the name of an Active Setup component, reads the "RealStubPath" value of "HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components\<name>" (or of "<name>.Restore" for the uninstall variant) and starts the program stored there.
-    The command line therefore does not show what is executed. An attacker can store a command in "RealStubPath" and place this rundll32 call in any autostart location to launch it through signed Microsoft binaries.
+    The export takes the name of an Active Setup component.
+    It reads the "RealStubPath" value of "HKLM\SOFTWARE\Microsoft\Active Setup\Installed Components\<name>" (or of "<name>.Restore" for the uninstall variant) and starts the program stored there.
+    The command line therefore does not show what is executed.
+    An attacker can store a command in "RealStubPath" and place this rundll32 call in any autostart location.
+    This launches the command through signed Microsoft binaries.
 references:
     - https://www.hexacorn.com/blog/2024/10/19/beyond-good-ol-run-key-part-143/
     - https://github.com/wine-mirror/wine/blob/9d6a38450835d9b58c5fd47a4b072215a6cb259d/dlls/advpack/advpack.c#L860-L918
