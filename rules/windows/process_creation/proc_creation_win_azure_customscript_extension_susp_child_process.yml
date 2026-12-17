@@ -5,8 +5,11 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects an execution proxy, download or discovery utility, or a PowerShell instance with suspicious arguments, started by the Azure VM CustomScript extension handler ("CustomScriptHandler.exe") or by the PowerShell wrapper the handler uses to run the downloaded script (command line referencing the "Microsoft.Compute.CustomScriptExtension" plugin folder).
-    The CustomScript extension executes an operator-supplied script as SYSTEM from the Azure control plane; anyone with rights on the virtual machine resource can use it as a cloud-to-host code execution and persistence primitive. The extension legitimately runs PowerShell and cmd, so the rule keys on what the script spawns rather than on the wrapper itself.
+    Detects an execution proxy, download or discovery utility, or a PowerShell instance with suspicious arguments, started by the Azure VM CustomScript extension.
+    The parent is either the extension handler ("CustomScriptHandler.exe") or the PowerShell wrapper that runs the downloaded script (command line referencing the "Microsoft.Compute.CustomScriptExtension" plugin folder).
+    The CustomScript extension executes an operator-supplied script as SYSTEM from the Azure control plane.
+    Anyone with rights on the virtual machine resource can use it as a cloud-to-host code execution and persistence primitive.
+    The extension legitimately runs PowerShell and cmd, so the rule keys on what the script spawns rather than on the wrapper itself.
 references:
     - https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/custom-script-windows
     - https://pwnedlabs.io/blog/diving-deep-into-azure-vm-attack-vectors
