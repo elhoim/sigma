@@ -6,7 +6,7 @@ description: |
     Shell redirections such as "echo ... >> /etc/rc.local" do not spawn a dedicated process; these are covered when they are executed through a shell command line (e.g. "sh -c").
     Adversaries modify RC scripts to establish persistence on Linux systems.
 references:
-    - https://www.elastic.co/security-labs/sequel-on-persistence-mechanisms
+    - https://www.elastic.co/security-labs/threat-command/sequel-on-persistence-mechanisms
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1037.004/T1037.004.md
     - https://github.com/Aegrah/PANIX/blob/98e2e502e08b30b6364f798ae77d3f015853260f/modules/setup_rc_local_backdoor.sh
     - https://intezer.com/blog/hiddenwasp-malware-targeting-linux-systems
