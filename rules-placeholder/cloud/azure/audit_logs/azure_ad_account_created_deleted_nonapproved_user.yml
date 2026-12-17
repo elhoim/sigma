@@ -3,7 +3,8 @@ id: c98184ba-4a27-4e10-b7b7-da48e71f4d25
 status: test
 description: Detects accounts that are created or deleted by non-approved users.
 references:
-    - https://docs.microsoft.com/en-us/azure/active-directory/fundamentals/security-operations-user-accounts#short-lived-accounts
+    - https://learn.microsoft.com/en-us/entra/architecture/security-operations-user-accounts#short-lived-accounts
+    - https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
 author: Mark Morowczynski '@markmorow', MikeDuddington, '@dudders1'
 date: 2022-08-11
 modified: 2026-11-05
