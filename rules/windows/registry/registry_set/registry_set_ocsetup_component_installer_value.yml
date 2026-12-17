@@ -7,6 +7,7 @@ description: |
     An attacker can register their own file as a component and trigger it later through the signed tool. The values are only written by the setup of a few legacy Microsoft products.
 references:
     - https://www.hexacorn.com/blog/2019/11/09/beyond-good-ol-run-key-part-122/
+    - https://web.archive.org/web/20190910055113/https://support.microsoft.com/en-gb/help/936209/how-to-use-the-ocsetup-exe-tool-to-install-or-to-remove-windows-option
 author: elhoim
 date: 2026-11-12
 tags:
