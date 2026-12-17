@@ -5,7 +5,8 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects the execution of the Kaspersky products removal tool ("kavremvr.exe", also seen written "kavremover.exe" or "kavrmvr.exe"), a vendor utility that uninstalls Kaspersky security products even when the regular uninstaller is protected or broken.
+    Detects the execution of the Kaspersky products removal tool ("kavremvr.exe", also seen written "kavremover.exe" or "kavrmvr.exe").
+    It is a vendor utility that uninstalls Kaspersky security products even when the regular uninstaller is protected or broken.
     Ransomware affiliates such as The Gentlemen run it to strip the endpoint protection before deploying their payload.
     Outside of a planned migration away from Kaspersky products, its execution on an endpoint is unexpected.
 references:
