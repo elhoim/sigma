@@ -6,7 +6,8 @@ related:
 status: experimental
 description: |
     Detects the legacy "at.exe" scheduler being run with a UNC computer name ("\\host") as argument, which schedules or lists a job on a remote host over the AT-Scheduler RPC interface.
-    at.exe has been deprecated since Windows 8 and is almost never used by administrators, yet it still ships on servers; attackers use it to run a command as SYSTEM on another machine where they hold administrative credentials, as an alternative to schtasks, PsExec or WMI.
+    at.exe has been deprecated since Windows 8 and is almost never used by administrators, yet it still ships on servers.
+    Attackers use it to run a command as SYSTEM on another machine where they hold administrative credentials, as an alternative to schtasks, PsExec or WMI.
 references:
     - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/at
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules_building_block/lateral_movement_at.toml
