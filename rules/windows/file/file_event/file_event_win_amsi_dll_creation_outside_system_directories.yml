@@ -6,7 +6,9 @@ related:
 status: experimental
 description: |
     Detects the creation of a file named "amsi.dll" in a location other than the Windows system directories and servicing/update staging folders.
-    Scripting hosts and other AMSI clients load "amsi.dll" by name; an attacker who drops a rogue copy next to a copied script host (or in a directory that comes first in the DLL search order) replaces the Antimalware Scan Interface with a stub that never forwards content to the antivirus engine.
+    Scripting hosts and other AMSI clients load "amsi.dll" by name.
+    An attacker can drop a rogue copy next to a copied script host, or in a directory that comes first in the DLL search order.
+    The copy replaces the Antimalware Scan Interface with a stub that never forwards content to the antivirus engine.
     The legitimate library only exists under System32, SysWOW64, WinSxS and in Windows Update / setup staging folders.
 references:
     - https://github.com/S3cur3Th1sSh1t/Amsi-Bypass-Powershell/blob/0ea6512afe012ec063c86f50974001e445daa6a8/README.md
