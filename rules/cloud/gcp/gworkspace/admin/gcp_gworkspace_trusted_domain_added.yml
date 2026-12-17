@@ -6,6 +6,7 @@ description: |
     Data, such as Drive files, can be shared with users of trusted domains, which adversaries may abuse to exfiltrate data to a domain they control.
 references:
     - https://developers.google.com/workspace/admin/reports/v1/appendix/activity/admin-domain-settings#ADD_TRUSTED_DOMAINS
+    - https://knowledge.workspace.google.com/admin/domains/allow-external-sharing-with-only-trusted-domains
 author: elhoim
 date: 2026-10-15
 tags:
