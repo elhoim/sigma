@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: dcce696f-abf5-4088-99e4-6bcb8ccf2c7c
-      title: Domain Group Member Added By SYSTEM Account
+      title: Potential Domain Group Member Added By SYSTEM Account
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
