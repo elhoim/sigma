@@ -37,15 +37,14 @@ detection:
             - '--timer-property'
     selection_cli_payload:
         CommandLine|contains:
+            - ' bash -c '
+            - ' sh -c '
             - '/bin/bash -c'
             - '/bin/dash -c'
             - '/bin/sh -c'
             - '/bin/zsh -c'
-            - ' bash -c '
-            - ' sh -c '
             - '/dev/shm/'
             - '/tmp/'
-            - '/var/tmp/'
             - 'base64'
             - 'curl '
             - 'wget '
