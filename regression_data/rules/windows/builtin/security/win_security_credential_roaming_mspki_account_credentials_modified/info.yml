@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: d5a2d24b-8bd1-450a-9fc8-79d4ccd1cb84
-      title: Potential Credential Roaming Abuse - msPKIAccountCredentials Attribute Modified
+      title: Potential Credential Roaming Abuse Via msPKIAccountCredentials Modification
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
