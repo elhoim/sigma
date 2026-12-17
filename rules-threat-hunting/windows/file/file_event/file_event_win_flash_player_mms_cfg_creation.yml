@@ -7,6 +7,7 @@ description: |
     Flash Player is end of life and removed from supported systems, so a new "mms.cfg" is uncommon. Review the content of the file and the writing process.
 references:
     - https://www.hexacorn.com/blog/2020/05/13/flash-player-background-updates-from-an-internal-server-via-mms-cfg/
+    - https://web.archive.org/web/20210922214920/https://www.adobe.com/content/dam/acom/en/devnet/flashplayer/articles/flash_player_admin_guide/pdf/latest/flash_player_32_0_admin_guide.pdf
 author: elhoim
 date: 2026-11-12
 tags:
