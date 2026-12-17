@@ -11,9 +11,12 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects PowerShell, cmd or mshta started directly by explorer.exe with a command line that carries an encoded command, downloads and executes remote content, or hides its window while fetching a URL.
-    explorer.exe is the parent of commands pasted into the Run dialog (ClickFix) or the File Explorer address bar (FileFix): the victim is told to paste a one-liner that typically runs hidden, is Base64 encoded, or fetches a payload with Invoke-WebRequest/IEX or mshta.
-    The related ClickFix rules require a '#' comment marker with captcha-style keywords or whitespace padding; this rule keys on the parent and on the execution pattern alone and also catches variants without decoy text.
+    Detects PowerShell, cmd or mshta started directly by explorer.exe with a suspicious command line.
+    The command line carries an encoded command, downloads and executes remote content, or hides its window while fetching a URL.
+    explorer.exe is the parent of commands pasted into the Run dialog (ClickFix) or the File Explorer address bar (FileFix).
+    The victim is told to paste a one-liner that typically runs hidden, is Base64 encoded, or fetches a payload with Invoke-WebRequest/IEX or mshta.
+    The related ClickFix rules require a '#' comment marker with captcha-style keywords or whitespace padding.
+    This rule keys on the parent and on the execution pattern alone, so it also catches variants without decoy text.
 references:
     - https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
     - https://github.com/magicsword-io/Magic-Atomics/blob/d29fb7c49edb11084a7f088efeb36bf5697f1647/backend/app/main.py#L95-L136
