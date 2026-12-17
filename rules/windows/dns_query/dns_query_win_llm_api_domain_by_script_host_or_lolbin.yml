@@ -2,8 +2,11 @@ title: Potential LLM API Usage By Script Host, LOLBin Or Process From Suspicious
 id: 7d00519b-f747-4799-8568-d4bfba790038
 status: experimental
 description: |
-    Detects a DNS query for a Large Language Model API endpoint (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Groq, Hugging Face inference, OpenRouter and similar) issued by a Windows script host or LOLBin, by a binary running from a temporary or user-writable directory, or by a .pif executable as used in the LAMEHUG lures.
-    Malware such as LAMEHUG (APT28) calls a hosted LLM at runtime to generate the reconnaissance and exfiltration commands it executes, so the first observable artefact on the host is a scripting process or an unusual binary resolving the model provider's API domain. Browsers, IDEs and installed applications in Program Files are not matched.
+    Detects a DNS query for a Large Language Model API endpoint (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, Groq, Hugging Face inference, OpenRouter and similar).
+    The query is issued by a Windows script host or LOLBin, by a binary running from a temporary or user-writable directory, or by a .pif executable as used in the LAMEHUG lures.
+    Malware such as LAMEHUG (APT28) calls a hosted LLM at runtime to generate the reconnaissance and exfiltration commands it executes.
+    The first observable artefact on the host is therefore a scripting process or an unusual binary resolving the model provider's API domain.
+    Browsers, IDEs and installed applications in Program Files are not matched.
 references:
     - https://cert.gov.ua/article/6284730
     - https://malpedia.caad.fkie.fraunhofer.de/details/py.lamehug
