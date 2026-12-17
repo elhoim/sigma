@@ -2,7 +2,9 @@ title: Potential Persistence Via Shell Launcher Registry Configuration
 id: 55d95621-4518-47c6-8da9-4f56abf629a4
 status: experimental
 description: |
-    Detects the modification of the custom shell configured for the Shell Launcher feature, either the Windows Server variant read by "servercoreshell.exe" ("SOFTWARE\Microsoft\ServerCore\Shell Launcher") or the client and embedded variant ("SOFTWARE\Microsoft\Windows Embedded\Shell Launcher"), by a process other than the Windows servicing stack.
+    Detects the modification of the custom shell configured for the Shell Launcher feature by a process other than the Windows servicing stack.
+    The Windows Server variant is read by "servercoreshell.exe" ("SOFTWARE\Microsoft\ServerCore\Shell Launcher").
+    The client and embedded variant lives under "SOFTWARE\Microsoft\Windows Embedded\Shell Launcher".
     The "Shell" value, global or per user SID or user name, names the program that is started as the shell of the session instead of, or before, the default one.
     An attacker with sufficient rights can replace it to have a program started at each logon of the targeted users. Outside of kiosk and Server Core deployments these values are not expected to change.
 references:
