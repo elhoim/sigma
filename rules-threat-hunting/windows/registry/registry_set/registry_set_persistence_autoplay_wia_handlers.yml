@@ -2,9 +2,11 @@ title: AutoPlay Or Still Image Event Handler Registration
 id: 44499296-5963-4afb-9d32-8636e73bdc76
 status: experimental
 description: |
-    Detects the registration or modification of an AutoPlay handler ("Explorer\AutoplayHandlers\Handlers") or of a Windows Image Acquisition / Still Image push model application ("StillImage\Registered Applications" and "StillImage\Events\STIProxyEvent") by a process other than Windows Installer or the Windows servicing stack.
+    Detects the registration or modification of an AutoPlay handler ("Explorer\AutoplayHandlers\Handlers") or of a Windows Image Acquisition / Still Image push model application ("StillImage\Registered Applications" and "StillImage\Events\STIProxyEvent").
+    Writes by Windows Installer or the Windows servicing stack are excluded.
     The program behind an AutoPlay handler is started by the shell when a matching media or device arrives, and a registered Still Image application is started when a scanner or camera event such as a button press occurs.
-    An attacker can add a handler or redirect the "InvokeProgID", "InvokeVerb", "InitCmdLine" or "CLSID" value of a handler that an installed product already registered, which gives an event triggered persistence that autostart inventories rarely show.
+    An attacker can add a handler or redirect the "InvokeProgID", "InvokeVerb", "InitCmdLine" or "CLSID" value of a handler that an installed product already registered.
+    This gives an event triggered persistence that autostart inventories rarely show.
     Media player installers that are not based on Windows Installer (for example VLC) register handlers the same way, so this is a hunting rule: review the writing process and the handler values.
 references:
     - https://www.hexacorn.com/blog/2019/09/07/beyond-good-ol-run-key-part-114/
