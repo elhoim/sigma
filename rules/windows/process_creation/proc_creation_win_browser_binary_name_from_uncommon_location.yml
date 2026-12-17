@@ -2,8 +2,11 @@ title: Potential Browser Process Masquerading - Browser Executable Name Running 
 id: f311cec5-a7fd-41fb-add4-e69bcbc59a55
 status: experimental
 description: |
-    Detects a process named like a major browser or browser updater ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "GoogleUpdate.exe", "MicrosoftEdgeUpdate.exe"...) running from a path other than the vendor installation directories (Program Files, the per-user AppData\Local vendor folders, the Microsoft Store WindowsApps folder) and other than the known headless-browser bundles (Playwright, Puppeteer, Burp, Selenium).
-    Malware is frequently named after a browser process to blend into process listings and to pass filename-based allow lists; a browser executable name under Downloads, Temp, Public, ProgramData or a random folder is a masquerading indicator. Code-signature fields are not available in process creation events, so the location is the usable discriminator.
+    Detects a process named like a major browser or browser updater ("chrome.exe", "msedge.exe", "firefox.exe", "brave.exe", "GoogleUpdate.exe", "MicrosoftEdgeUpdate.exe"...) running from an unexpected location.
+    Expected locations are the vendor installation directories (Program Files, the per-user AppData\Local vendor folders, the Microsoft Store WindowsApps folder) and the known headless-browser bundles (Playwright, Puppeteer, Burp, Selenium).
+    Malware is frequently named after a browser process to blend into process listings and to pass filename-based allow lists.
+    A browser executable name under Downloads, Temp, Public, ProgramData or a random folder is a masquerading indicator.
+    Code-signature fields are not available in process creation events, so the location is the usable discriminator.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules_building_block/defense_evasion_masquerading_browsers.toml
     - https://www.huntress.com/blog/ahsaycbs-flaws-exploit
