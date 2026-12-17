@@ -5,7 +5,9 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects "explorer.exe", "WINWORD.EXE", "w3wp.exe" or "DISM.EXE" (by image name or by original file name, so renamed copies are included) running from a location other than their installation folders under Windows, the Office installation paths or the IIS folder.
+    Detects "explorer.exe", "WINWORD.EXE", "w3wp.exe" or "DISM.EXE" running from a location other than their installation folders.
+    The match is on the image name or on the original file name, so renamed copies are included.
+    The expected locations are the Windows folders, the Office installation paths and the IIS folder.
     These Microsoft programs are well known DLL search order hijacking targets; attackers copy one of them next to a malicious DLL in a writable folder so that the trusted, signed executable loads the DLL into its memory and lends it its reputation.
     The sibling rule covers core system binaries but not Word, the IIS worker process or Explorer.
 references:
