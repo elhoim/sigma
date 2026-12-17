@@ -2,7 +2,8 @@ title: Potential Persistence Via WER Runtime Exception Helper Module Registratio
 id: 03c0bd87-3db3-4a54-b7eb-5a25b9ca6bde
 status: experimental
 description: |
-    Detects the registration of a Windows Error Reporting (WER) runtime exception helper module whose DLL is located outside of the Program Files directories and is not one of the default Windows or .NET Framework modules.
+    Detects the registration of a Windows Error Reporting (WER) runtime exception helper module.
+    The DLL is located outside of the Program Files directories and is not one of the default Windows or .NET Framework modules.
     The value name under the "RuntimeExceptionHelperModules" key is the full path of a DLL that WerFault.exe loads when a process that registered it with "WerRegisterRuntimeExceptionModule" crashes.
     An attacker can register a DLL from a user-writable location in order to get code executed inside WerFault.exe.
 references:
