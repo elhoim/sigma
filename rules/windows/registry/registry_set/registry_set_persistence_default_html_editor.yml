@@ -4,7 +4,7 @@ status: experimental
 description: |
     Detects a command registered as the HTML or MHTML editor of Internet Explorer and Microsoft Office ("Shared\HTML\Default Editor", "Shared\HTML\Old Default Editor", "Internet Explorer\Default HTML Editor" and "Default MHTML Editor") that does not point to a program in "Program Files" or to Notepad.
     The "shell\edit\command" value of these keys is the program started by the "Edit" and "View source" actions of Internet Explorer based components and by Office when an HTML document is edited.
-    The keys are legacy settings written by Office setup. An attacker can redirect them to his own program, which is then started by the user through a trusted application.
+    The keys are legacy settings used by Internet Explorer and Office to start an HTML editor. An attacker can redirect them to their own program, which is then started by the user through a trusted application.
 references:
     - https://www.hexacorn.com/blog/2021/02/06/beyond-good-ol-run-key-part-131/
 author: elhoim
