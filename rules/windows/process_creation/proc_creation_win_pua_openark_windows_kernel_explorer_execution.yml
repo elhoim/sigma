@@ -20,12 +20,12 @@ logsource:
 detection:
     selection:
         - Image|endswith:
-              - '\OpenArk64.exe'
-              - '\OpenArk32.exe'
-              - '\OpenArk.exe'
-              - '\WKE64.exe'
-              - '\WKE32.exe'
               - '\KernelExplorer.exe'
+              - '\OpenArk.exe'
+              - '\OpenArk32.exe'
+              - '\OpenArk64.exe'
+              - '\WKE32.exe'
+              - '\WKE64.exe'
               - '\WindowsKernelExplorer.exe'
         - OriginalFileName:
               - 'OpenArk'
