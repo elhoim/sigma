@@ -2,8 +2,11 @@ title: Potential Loader Staging - DLL Created In Random-Named AppData Roaming Fo
 id: 99e021d5-de19-4d95-9e1c-1c90d6ffc4eb
 status: experimental
 description: |
-    Detects the creation of a DLL file directly inside a folder under "AppData\Roaming" whose name is a 12 to 15 character alphanumeric string, optionally ending with a single non-alphanumeric character, as used by the CleanUpLoader (Oyster/Broomstick) fake PuTTY, WinSCP and Teams installers.
-    Legitimate software stores Roaming data under vendor or product names; a random alphanumeric folder holding a freshly written DLL, which the loader then registers with a scheduled task running "rundll32 <dll>,DllRegisterServer", is a staging pattern of malware loaders.
+    Detects the creation of a DLL file directly inside a folder under "AppData\Roaming" whose name is a 12 to 15 character alphanumeric string, optionally ending with a single non-alphanumeric character.
+    This is the staging pattern of the CleanUpLoader (Oyster/Broomstick) fake PuTTY, WinSCP and Teams installers.
+    Legitimate software stores Roaming data under vendor or product names.
+    A random alphanumeric folder holding a freshly written DLL is a staging pattern of malware loaders.
+    The loader then registers the DLL with a scheduled task running "rundll32 <dll>,DllRegisterServer".
 references:
     - https://redcanary.com/threat-detection-report/threats/cleanuploader/
     - https://www.sekoia.com/blog/oysterloader-unmasked-the-multi-stage-evasion-loader
