@@ -2,8 +2,10 @@ title: Potential Program Files Directory Masquerading
 id: fee2c9f1-5633-4dc2-a202-43836355a603
 status: experimental
 description: |
-    Detects a process whose image path contains a "Program Files" directory name that is not one of the real Windows program directories at the root of a drive (for example C:\Program Files Common\, C:\Windows\Program Files\ or C:\Program Files (x86) \ with a trailing space).
-    Attackers create such look-alike folders because detection logic and application allow-lists often trust anything under "Program Files"; a low-privileged user can create them anywhere outside the protected roots.
+    Detects a process whose image path contains a "Program Files" directory name that is not one of the real Windows program directories at the root of a drive.
+    Examples are C:\Program Files Common\, C:\Windows\Program Files\ and C:\Program Files (x86) \ with a trailing space.
+    Attackers create such look-alike folders because detection logic and application allow-lists often trust anything under "Program Files".
+    A low-privileged user can create them anywhere outside the protected roots.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_masquerading_trusted_directory.toml
     - https://www.zerosalarium.com/2025/01/path-masquerading-hide-in-plain-sight.html
