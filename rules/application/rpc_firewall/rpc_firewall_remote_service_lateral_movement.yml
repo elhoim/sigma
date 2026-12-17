@@ -9,6 +9,7 @@ references:
     - https://zeronetworks.com/blog/stopping-lateral-movement-via-the-rpc-firewall/
 author: Sagie Dulce, Dekel Paz
 date: 2022-01-01
+modified: 2026-12-17
 tags:
     - attack.lateral-movement
     - attack.execution
