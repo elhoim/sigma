@@ -3,7 +3,9 @@ id: a05d8cd7-0330-429b-9834-cfa69811b243
 status: experimental
 description: |
     Detects "MailItemsAccessed" Exchange Online audit events where the actor is a Microsoft Entra application or service principal rather than a user.
-    This happens when an application reads mail with app-only access, for example the Microsoft Graph "Mail.Read" application permission or the EWS "full_access_as_app" role, and so can read any mailbox in the tenant without a signed-in user.
+    This happens when an application reads mail with app-only access.
+    Examples are the Microsoft Graph "Mail.Read" application permission and the EWS "full_access_as_app" role.
+    Such an application can read any mailbox in the tenant without a signed-in user.
     Threat actors such as Midnight Blizzard have abused OAuth applications with such permissions to collect email from targeted mailboxes.
 references:
     - https://learn.microsoft.com/en-us/purview/audit-log-investigate-accounts
