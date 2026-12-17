@@ -6,6 +6,7 @@ description: |
     Repeated denials may indicate an attacker attempting to access applications with compromised credentials from a context not allowed by policy.
 references:
     - https://developer.okta.com/docs/reference/api/event-types/
+    - https://help.okta.com/oie/en-us/content/topics/identity-engine/policies/add-app-sign-on-policy-rule.htm
 author: elhoim
 date: 2026-10-15
 tags:
