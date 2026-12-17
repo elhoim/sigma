@@ -2,7 +2,9 @@ title: Potential Non-Interactive File Encryption Via CLI Utilities - Linux
 id: 55c4c494-664a-490a-946e-35750d38f1d1
 status: experimental
 description: |
-    Detects non-interactive file encryption using "gpg" symmetric encryption with a passphrase supplied on the command line or via a file descriptor, "ccencrypt" with a key supplied on the command line, or "openssl" public key encryption ("rsautl" / "pkeyutl" with "-encrypt").
+    Detects non-interactive file encryption with built-in command line utilities.
+    This covers "gpg" symmetric encryption with a passphrase supplied on the command line or via a file descriptor.
+    It also covers "ccencrypt" with a key supplied on the command line, and "openssl" public key encryption ("rsautl" / "pkeyutl" with "-encrypt").
     Adversaries and Linux ransomware scripts use these built-in utilities to encrypt data on a host to impact availability.
 references:
     - https://www.gnupg.org/documentation/manuals/gnupg/GPG-Esoteric-Options.html
