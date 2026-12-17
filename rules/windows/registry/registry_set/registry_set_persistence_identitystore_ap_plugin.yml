@@ -7,6 +7,7 @@ description: |
     The key is owned by TrustedInstaller and the default providers are only written by the operating system, so a write by another process could be an attempt to get a DLL loaded by lsass.exe.
 references:
     - https://www.hexacorn.com/blog/2016/09/29/beyond-good-ol-run-key-part-47/
+    - https://github.com/vletoux/CloudApPlugin/blob/d7938a7bb32e8f9b7515991bc166d964d6cded2e/README.md
 author: elhoim
 date: 2026-11-12
 tags:
