@@ -7,7 +7,9 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects Word, Excel, PowerPoint, Access or the VSTO installer being started with an Office add-in file (.wll, .xll, .ppa, .ppam, .xla, .xlam, .vsto) as argument, when the add-in sits in a download, archive-extraction or staging directory or is passed over HTTP, when the user opened it directly from Explorer, or when a command shell launched it.
+    Detects Word, Excel, PowerPoint, Access or the VSTO installer being started with an Office add-in file (.wll, .xll, .ppa, .ppam, .xla, .xlam, .vsto) as argument.
+    It fires when the add-in sits in a download, archive-extraction or staging directory, or is passed over HTTP.
+    It also fires when the user opened the add-in directly from Explorer, or when a command shell launched it.
     Add-ins are native DLLs or .NET assemblies that Office executes without the macro security prompt, which makes them a phishing payload format (XLL campaigns) and a persistence vehicle.
     The related rules cover add-ins dropped into Office startup folders and the XLL image load.
 references:
