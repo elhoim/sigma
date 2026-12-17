@@ -5,7 +5,10 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects a change of the creation time of an executable, library, driver, installer, screensaver or shortcut file located in the Windows system folders, in "ProgramData", in "Users\Public" or in a Startup folder, performed by a process that is not an installer or a Windows servicing component. No account is excluded, so SYSTEM activity is reported too.
+    Detects a change of the creation time of an executable, library, driver, installer, screensaver or shortcut file.
+    The file must be located in the Windows system folders, in "ProgramData", in "Users\Public" or in a Startup folder.
+    The change must be performed by a process that is not an installer or a Windows servicing component.
+    No account is excluded, so SYSTEM activity is reported too.
     Attackers modify the creation time of dropped binaries so that they blend in with the files installed with the operating system and escape triage based on recently created files.
 references:
     - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
