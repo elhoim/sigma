@@ -6,7 +6,9 @@ related:
 status: experimental
 description: |
     Detects the registration of a scheduled task whose XML definition carries the "<Hidden>true</Hidden>" setting, as logged in the TaskContent of a Security event 4698.
-    A hidden task is not shown in the Task Scheduler console unless "Show Hidden Tasks" is enabled, so malware and post-exploitation frameworks set it to keep their persistence task out of sight; built-in Windows tasks and ordinary software installers rarely use the flag.
+    A hidden task is not shown in the Task Scheduler console unless "Show Hidden Tasks" is enabled.
+    Malware and post-exploitation frameworks set the flag to keep their persistence task out of sight.
+    Built-in Windows tasks and ordinary software installers rarely use it.
 references:
     - https://learn.microsoft.com/en-us/windows/win32/taskschd/taskschedulerschema-hidden-settingstype-element
     - https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4698
