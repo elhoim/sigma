@@ -37,9 +37,9 @@ detection:
         CommandLine|contains:
             - ' auto-escape'
             - ' eva'
-            - ' run shim-pwn'
             - ' run mount-cgroup'
             - ' run mount-disk'
+            - ' run shim-pwn'
     selection_socket_client:
         CommandLine|contains: '--unix-socket'
     selection_socket_path:
