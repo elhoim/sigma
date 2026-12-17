@@ -15,7 +15,7 @@ references:
     - https://snehbavarva.medium.com/privilege-escalation-techniques-series-linux-cron-jobs-a5b797b424b4
 author: Roberto Rodriguez (Cyb3rWard0g), OTR (Open Threat Research), MSTIC
 date: 2021-10-15
-modified: 2026-04-28
+modified: 2026-12-17
 tags:
     - attack.privilege-escalation
     - attack.execution
