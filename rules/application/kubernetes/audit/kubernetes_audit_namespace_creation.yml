@@ -6,6 +6,7 @@ description: |
     Attackers may create a new namespace to deploy workloads that blend in or escape the monitoring and policies applied to existing namespaces.
 references:
     - https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+    - https://www.microsoft.com/en-us/security/blog/2021/03/23/secure-containerized-environments-with-updated-threat-matrix-for-kubernetes/
 author: elhoim
 date: 2026-10-15
 tags:
