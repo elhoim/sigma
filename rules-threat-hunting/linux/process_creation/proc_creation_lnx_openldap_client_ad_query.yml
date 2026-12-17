@@ -7,7 +7,6 @@ description: |
     Hunt for such queries from hosts that are not known identity management or directory administration servers, and for account creation ("ldapadd") following user or group enumeration from the same host or account.
 references:
     - https://www.man7.org/linux/man-pages/man1/ldapsearch.1.html
-    - https://book.hacktricks.wiki/en/network-services-pentesting/pentesting-ldap.html
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1087.002/T1087.002.md
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1069.002/T1069.002.md
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1136.002/T1136.002.md
