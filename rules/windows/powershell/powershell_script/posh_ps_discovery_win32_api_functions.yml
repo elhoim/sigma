@@ -6,7 +6,9 @@ related:
 status: experimental
 description: |
     Detects PowerShell script block content that references the native Windows API functions used to enumerate shares, logged-on users, sessions, local and domain groups, domain trusts, sites and service security descriptors (NetShareEnum, NetSessionEnum, NetWkstaUserEnum, NetLocalGroupEnum, NetLocalGroupGetMembers, NetUserEnum, NetGroupEnum, NetGroupGetUsers, NetWkstaTransportEnum, DsEnumerateDomainTrusts, DsGetSiteName, WTSEnumerateSessionsEx, WTSQuerySessionInformation, LsaGetLogonSessionData, LsaEnumerateTrustedDomains, QueryServiceObjectSecurity, NetScheduleJobEnum, NetUserModalsGet).
-    PowerView and derived reconnaissance scripts call these APIs through P/Invoke or reflection to map users, sessions and trusts before lateral movement; ordinary administration scripts use the Active Directory and NetTCPIP cmdlets instead of the raw APIs, so these identifiers are rare in legitimate script blocks.
+    PowerView and derived reconnaissance scripts call these APIs through P/Invoke or reflection to map users, sessions and trusts before lateral movement.
+    Ordinary administration scripts use the Active Directory and NetTCPIP cmdlets instead of the raw APIs.
+    These identifiers are therefore rare in legitimate script blocks.
 references:
     - https://learn.microsoft.com/en-us/windows/win32/api/lmshare/nf-lmshare-netsessionenum
     - https://github.com/BC-SECURITY/Empire/blob/9259e5106986847d2bb770c4289c0c0f1adf2344/data/module_source/situational_awareness/network/powerview.ps1
