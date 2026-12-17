@@ -7,7 +7,7 @@ references:
     - https://www.revshells.com/
 author: '@d4ns4n_, Nasreddine Bencherchali (Nextron Systems)'
 date: 2023-04-07
-modified: 2026-09-24
+modified: 2026-12-17
 tags:
     - attack.execution
     - attack.t1059.004
