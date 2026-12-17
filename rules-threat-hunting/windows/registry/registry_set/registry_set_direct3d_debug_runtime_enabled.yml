@@ -7,6 +7,7 @@ description: |
     The setting is used by graphics developers, but an attacker can enable it and plant a DLL with the name of a debug library in order to get it loaded by every Direct3D application.
 references:
     - https://www.hexacorn.com/blog/2014/08/04/beyond-good-ol-run-key-part-15/
+    - https://learn.microsoft.com/en-us/windows/win32/direct3d9/enabling-direct3d-debug-information
 author: elhoim
 date: 2026-11-12
 tags:
