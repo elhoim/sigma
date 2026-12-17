@@ -6,6 +6,7 @@ description: |
     Malware is frequently named after a browser process to blend into process listings and to pass filename-based allow lists; a browser executable name under Downloads, Temp, Public, ProgramData or a random folder is a masquerading indicator. Code-signature fields are not available in process creation events, so the location is the usable discriminator.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules_building_block/defense_evasion_masquerading_browsers.toml
+    - https://www.huntress.com/blog/ahsaycbs-flaws-exploit
 author: elhoim
 date: 2026-11-09
 tags:
