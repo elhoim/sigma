@@ -2,7 +2,8 @@ title: Potential SQL Injection Patterns In MSSQL Audit Log
 id: f673a323-8448-4627-b882-6c7f51100757
 status: experimental
 description: |
-    Detects Microsoft SQL Server audit events (Event ID 33205) whose audited statement contains typical SQL injection payload patterns, such as stacked CHAR() concatenation used to obfuscate strings, "UNION SELECT NULL,NULL,..." column enumeration, boolean-based "CASE WHEN (n=n)" or "OR 1=1--" conditions and "@@VERSION" extraction.
+    Detects Microsoft SQL Server audit events (Event ID 33205) whose audited statement contains typical SQL injection payload patterns.
+    The patterns are stacked CHAR() concatenation used to obfuscate strings, "UNION SELECT NULL,NULL,..." column enumeration, boolean-based "CASE WHEN (n=n)" or "OR 1=1--" conditions and "@@VERSION" extraction.
     Such statements reaching the database server indicate that an application in front of it is being probed or exploited for SQL injection.
 references:
     - https://learn.microsoft.com/en-us/sql/relational-databases/security/auditing/sql-server-audit-action-groups-and-actions
