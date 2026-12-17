@@ -2,7 +2,11 @@ title: Potential Webcam Video Capture Via PowerShell Script
 id: 317ec8cb-7793-4532-bfd7-e3842cd09698
 status: experimental
 description: |
-    Detects PowerShell script block content that references webcam video capture objects and APIs: the DirectShow/AForge "VideoCaptureDevice" and "NewFrameEventHandler" types, the "DirectX.Capture.Filters" and "VideoCompressors" classes of the DirectX.Capture library, the Empire "Start-WebcamRecorder" function, or the legacy Video for Windows "capCreateCaptureWindow"/"capGetDriverDescription" functions imported from "avicap32.dll".
+    Detects PowerShell script block content that references webcam video capture objects and APIs.
+    This covers the DirectShow/AForge "VideoCaptureDevice" and "NewFrameEventHandler" types.
+    It also covers the "DirectX.Capture.Filters" and "VideoCompressors" classes of the DirectX.Capture library.
+    It also covers the Empire "Start-WebcamRecorder" function.
+    It also covers the legacy Video for Windows "capCreateCaptureWindow" and "capGetDriverDescription" functions imported from "avicap32.dll".
     Adversaries record webcam video to surveil victims or collect footage for extortion; PowerShell post-exploitation frameworks ship ready-made modules for it.
 references:
     - https://github.com/EmpireProject/Empire/blob/08cbd274bef78243d7a8ed6443b8364acd1fc48b/lib/modules/powershell/collection/WebcamRecorder.py
