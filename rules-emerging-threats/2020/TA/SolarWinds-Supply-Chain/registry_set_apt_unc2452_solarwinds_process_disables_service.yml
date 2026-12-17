@@ -1,8 +1,5 @@
 title: Suspicious Service Disabled Via Registry By SolarWinds Orion Process
 id: a26bdbd1-bbef-43d2-82e1-9158196e1280
-related:
-    - id: 9afce94f-1d67-4f07-a892-f7b3601effa3
-      type: similar
 status: experimental
 description: |
     Detects a SolarWinds Orion platform process (Business Layer Host, Collector, NetFlow services, Administration, Configuration Wizard, Diagnostics) setting the "Start" value of a service that is not part of SolarWinds to 4 (disabled).
