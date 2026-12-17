@@ -2,8 +2,12 @@ title: Potential SeIncreaseBasePriorityPrivilege Abuse By Non-System Account
 id: 8387092b-32ef-4108-ab3e-8d3fe0dc2716
 status: experimental
 description: |
-    Detects a privileged operation (Security event 4674) that exercised "SeIncreaseBasePriorityPrivilege" with the PROCESS_SET_INFORMATION access mask (512) from an account other than SYSTEM, LOCAL SERVICE or NETWORK SERVICE.
-    This privilege lets a process change the scheduling priority and CPU affinity of threads in another process. Outside of the operating system itself it is rarely exercised; tooling that pins the threads of a privileged target process to a chosen core (to race or starve security products) or that manipulates scheduling as part of an exploitation chain surfaces here.
+    Detects a privileged operation (Security event 4674) that exercised "SeIncreaseBasePriorityPrivilege" with the PROCESS_SET_INFORMATION access mask (512).
+    The detection ignores the SYSTEM, LOCAL SERVICE and NETWORK SERVICE accounts.
+    This privilege lets a process change the scheduling priority and CPU affinity of threads in another process.
+    Outside of the operating system itself it is rarely exercised.
+    Tooling that pins the threads of a privileged target process to a chosen core, to race or starve security products, surfaces here.
+    So does tooling that manipulates scheduling as part of an exploitation chain.
     Requires "Audit Non Sensitive Privilege Use" (the subcategory of this privilege) to be enabled for success events.
 references:
     - https://github.com/Octoberfest7/ThreadCPUAssignment_POC/tree/941d67f20542600c4c08e819785913655a2e7fb1
