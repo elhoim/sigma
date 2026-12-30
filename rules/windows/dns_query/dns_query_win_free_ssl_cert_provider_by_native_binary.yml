@@ -11,6 +11,7 @@ description: |
     So does malware that is injected into or masquerades as a system binary.
 references:
     - https://letsencrypt.org/docs/
+    - https://www.trendmicro.com/en_us/research/21/i/analyzing-ssl-tls-certificates-used-by-malware.html
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/command_and_control_encrypted_channel_freesslcert.toml
 author: elhoim
 date: 2026-11-10
