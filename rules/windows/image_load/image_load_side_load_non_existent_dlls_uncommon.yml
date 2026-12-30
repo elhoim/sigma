@@ -12,7 +12,6 @@ description: |
 references:
     - https://www.hexacorn.com/blog/2015/02/23/beyond-good-ol-run-key-part-28/
     - https://www.hexacorn.com/blog/2013/12/08/beyond-good-ol-run-key-part-5/
-    - https://www.hexacorn.com/blog/2014/02/09/beyond-good-ol-run-key-part-7/
     - https://www.hexacorn.com/blog/2014/05/21/beyond-good-ol-run-key-part-12/
     - https://www.hexacorn.com/blog/2014/08/31/beyond-good-ol-run-key-part-17/
     - https://www.hexacorn.com/blog/2016/06/02/beyond-good-ol-run-key-part-40/
@@ -33,7 +32,6 @@ logsource:
 detection:
     selection:
         ImageLoaded|endswith:
-            - ':\Windows\System32\btlog.dll'
             - ':\Windows\System32\Dism\wimgapi.dll'
             - ':\Windows\System32\DismCore.dll'
             - ':\Windows\System32\edgegdi.dll'
