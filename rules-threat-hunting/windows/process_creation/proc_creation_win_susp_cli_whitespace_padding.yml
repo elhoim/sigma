@@ -7,7 +7,7 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects a process whose command line contains a run of 100 or more consecutive space characters.
+    Detects a process whose command line contains a run of 100 or more consecutive whitespace characters (space, tab, line feed, vertical tab, form feed or carriage return).
     Adversaries pad a command with whitespace to push the real payload out of the visible part of a Run dialog, a shortcut properties window, a console title or a truncated log field, and to break naive signature matching on the surrounding tokens.
     The related rules require an explorer.exe parent with a '#' marker or an LNK parent; this rule applies to any parent and is meant for hunting.
     Hypothesis: a padded command line that is not produced by a known installer or build tool hides its real tokens past the padding; review the parent process (explorer.exe after a Run dialog or File Explorer paste, an LNK, a script host) and the text after the padding to confirm.
@@ -27,7 +27,7 @@ logsource:
     product: windows
 detection:
     selection:
-        CommandLine|re: ' {100,}'
+        CommandLine|re: '[\t\n\v\f\r ]{100,}'
     condition: selection
 falsepositives:
     - Installers and build tools that pass fixed-width or padded argument blocks
