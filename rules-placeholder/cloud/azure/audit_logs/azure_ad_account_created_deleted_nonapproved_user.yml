@@ -7,7 +7,7 @@ references:
     - https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
 author: Mark Morowczynski '@markmorow', MikeDuddington, '@dudders1'
 date: 2022-08-11
-modified: 2026-11-05
+modified: 2026-12-30
 tags:
     - attack.initial-access
     - attack.persistence
@@ -24,7 +24,8 @@ detection:
             - Delete user
         Status: Success
     filter_main_approved:
-        properties.initiatedBy|contains|expand: '%ApprovedUserUpn%'
+        # Exact UPN of the initiating user: a substring match on the whole initiatedBy object would also accept a display name or a longer UPN containing an approved one
+        properties.initiatedBy.user.userPrincipalName|expand: '%ApprovedUserUpn%'
     condition: selection and not 1 of filter_main_*
 falsepositives:
     - Legit administrative action
