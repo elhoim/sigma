@@ -1,4 +1,4 @@
-title: Suspicious Service Disabled Via Registry By SolarWinds Orion Process
+title: UNC2452 - Suspicious Service Disabled Via Registry By SolarWinds Orion Process
 id: a26bdbd1-bbef-43d2-82e1-9158196e1280
 status: experimental
 description: |
@@ -25,21 +25,27 @@ logsource:
     category: registry_set
     product: windows
 detection:
-    selection:
+    selection_registry:
+        TargetObject|contains: '\Services\'
+        TargetObject|endswith: '\Start'
+        Details: 'DWORD (0x00000004)'
+    selection_img_orion:
         Image|contains:
-            - '\ConfigurationWizard'
-            - '\NetflowDatabaseMaintenance'
-            - '\NetFlowService'
             - '\SolarWinds.Administration'
             - '\SolarWinds.BusinessLayerHost'
             - '\SolarWinds.Collector.Service'
             - '\SolarwindsDiagnostics'
-        TargetObject|contains: '\Services\'
-        TargetObject|endswith: '\Start'
-        Details: 'DWORD (0x00000004)'
+    selection_img_generic_name:
+        # These names are not specific to SolarWinds, so they also require the SolarWinds install folder (default C:\Program Files (x86)\SolarWinds\Orion\)
+        Image|contains:
+            - '\ConfigurationWizard'
+            - '\NetflowDatabaseMaintenance'
+            - '\NetFlowService'
+    selection_img_generic_folder:
+        Image|contains: '\SolarWinds\'
     filter_optional_solarwinds_own_services:
         TargetObject|re|i: '^HKLM\\System\\CurrentControlSet\\Services\\(Orion|SolarWinds)[^\\]*\\Start$'
-    condition: selection and not 1 of filter_optional_*
+    condition: selection_registry and (selection_img_orion or (selection_img_generic_name and selection_img_generic_folder)) and not 1 of filter_optional_*
 falsepositives:
     - Orion configuration or diagnostics runs that disable a non-SolarWinds service, which is not an expected product behaviour
 level: high
