@@ -1,4 +1,4 @@
-title: Potential Suspicious Windows Feature Enabled - WSL Via DISM
+title: Potential Windows Subsystem For Linux Enabled Via DISM
 id: 3febcd60-253c-4066-a720-7638c3f21cf9
 related:
     - id: c740d4cf-a1e9-41de-bb16-8a46a4f57918
@@ -35,5 +35,6 @@ detection:
     condition: all of selection_*
 falsepositives:
     - Administrators and developers enabling WSL on their workstation, and provisioning scripts that enable the feature during imaging
+    - Software that depends on the Virtual Machine Platform feature (for example Docker Desktop with the WSL 2 backend or other virtualization tools) enabling it during installation
 level: medium
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_dism_enable_wsl_feature/info.yml

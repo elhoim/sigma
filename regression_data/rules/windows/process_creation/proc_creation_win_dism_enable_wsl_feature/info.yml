@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: 3febcd60-253c-4066-a720-7638c3f21cf9
-      title: Potential Suspicious Windows Feature Enabled - WSL Via DISM
+      title: Potential Windows Subsystem For Linux Enabled Via DISM
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
