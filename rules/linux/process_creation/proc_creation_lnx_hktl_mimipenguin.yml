@@ -21,10 +21,13 @@ detection:
         - Image|endswith:
               - '/mimipenguin'
               - '/mimipenguin_x32'
-        - CommandLine|contains: 'mimipenguin'
+        # Script versions of the tool, so that cloning or downloading the repository or release archive does not match
+        - CommandLine|contains:
+              - 'mimipenguin.py'
+              - 'mimipenguin.sh'
     condition: selection
 falsepositives:
-    - Unlikely
+    - Copying, editing or viewing the MimiPenguin script files (for example cp, chmod or vim on mimipenguin.sh)
 level: high
 simulation:
     - type: atomic-red-team
