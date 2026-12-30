@@ -30,7 +30,9 @@ detection:
         - Image|endswith: '\at.exe'
         - OriginalFileName: 'at.exe'
     selection_cli:
-        CommandLine|contains: ' \\'
+        CommandLine|contains:
+            - ' "\\'
+            - ' \\'
     condition: all of selection_*
 falsepositives:
     - Legacy administration scripts that still schedule jobs on remote servers with at.exe
