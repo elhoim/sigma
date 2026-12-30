@@ -6,7 +6,7 @@ related:
 status: experimental
 description: |
     Detects "explorer.exe", "WINWORD.EXE", "w3wp.exe" or "DISM.EXE" running from a location other than their installation folders.
-    The match is on the image name or on the original file name, so renamed copies are included.
+    The match is on the image name or on the original file name, so renamed copies are included. For DISM only renamed copies are matched, since "dism.exe" outside the system folder is already covered by the sibling rule.
     The expected locations are the Windows folders, the Office installation paths and the IIS folder.
     These Microsoft programs are well known DLL search order hijacking targets; attackers copy one of them next to a malicious DLL in a writable folder so that the trusted, signed executable loads the DLL into its memory and lends it its reputation.
     The sibling rule covers core system binaries but not Word, the IIS worker process or Explorer.
@@ -30,7 +30,6 @@ logsource:
 detection:
     selection:
         - Image|endswith:
-              - '\DISM.EXE'
               - '\explorer.exe'
               - '\w3wp.exe'
               - '\WINWORD.EXE'
@@ -43,18 +42,10 @@ detection:
         Image:
             - 'C:\Windows\explorer.exe'
             - 'C:\Windows\SysWOW64\explorer.exe'
-    filter_main_dism:
-        Image:
-            - 'C:\Windows\System32\Dism.exe'
-            - 'C:\Windows\SysWOW64\Dism.exe'
-    filter_main_dism_adk:
-        Image|startswith:
-            - 'C:\Program Files (x86)\Windows Kits\'
-            - 'C:\Program Files\Windows Kits\'
-        Image|endswith:
-            - '\Deployment Tools\amd64\DISM\dism.exe'
-            - '\Deployment Tools\arm64\DISM\dism.exe'
-            - '\Deployment Tools\x86\DISM\dism.exe'
+    filter_main_dism_not_renamed:
+        # A "dism.exe" outside the system folder is covered by e4a6b256; only renamed copies are kept here
+        OriginalFileName: 'DISM.EXE'
+        Image|endswith: '\dism.exe'
     filter_main_w3wp:
         Image:
             - 'C:\Windows\System32\inetsrv\w3wp.exe'
@@ -63,6 +54,6 @@ detection:
         Image|re|i: '^[A-Za-z]:\\(?:Program Files(?: \(x86\))?\\Microsoft Office(?: \d\d)?\\|Program Files\\WindowsApps\\Microsoft\.Office\.Desktop\.|PROGRA~[12]\\MICROS~)(?:[^\\]+\\)*WINWORD\.EXE$'
     condition: selection and not 1 of filter_main_*
 falsepositives:
-    - Office installed on a non-default drive or in a custom folder, and portable or offline DISM copies used by deployment teams; add their paths to the filters
+    - Office installed on a non-default drive or in a custom folder; add its path to the filter
 level: high
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_susp_trusted_program_execution_from_non_standard_path/info.yml
