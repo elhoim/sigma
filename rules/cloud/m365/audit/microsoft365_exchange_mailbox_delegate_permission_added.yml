@@ -38,12 +38,8 @@ detection:
         Parameters|contains:
             - 'Default'
             - 'Anonymous'
-    filter_main_folder_none:
-        Operation:
-            - 'Add-MailboxFolderPermission'
-            - 'Set-MailboxFolderPermission'
-        Parameters|contains: 'None'
-    condition: selection_full_access or selection_send_as or (all of selection_folder_* and not 1 of filter_main_*)
+    condition: selection_full_access or selection_send_as or all of selection_folder_*
 falsepositives:
     - Legitimate delegation for shared mailboxes, executive assistants or service accounts
+    - Administrators revoking folder access by setting the "AccessRights" of the "Default" or "Anonymous" user to "None"
 level: medium
