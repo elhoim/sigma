@@ -38,6 +38,14 @@ detection:
             - ' Kerberoastable -action '
             - ' RBCD -action '
             - ' Whisker -action '
+    selection_acl_scope:
+        # "acl -<object class>" enumerates the DACL of every object of that class and runs without any other option (e.g. "acl -user")
+        CommandLine|contains:
+            - ' acl -computer'
+            - ' acl -domain'
+            - ' acl -gpo'
+            - ' acl -group'
+            - ' acl -user'
     selection_cli_method:
         CommandLine|contains:
             - ' acl -'
@@ -58,7 +66,7 @@ detection:
             - ' -clientAuth'
             - ' -cert-pass '
             - ' -device-id '
-    condition: selection_name or selection_action or all of selection_cli_*
+    condition: selection_name or selection_action or selection_acl_scope or all of selection_cli_*
 falsepositives:
     - Unlikely
 level: high
