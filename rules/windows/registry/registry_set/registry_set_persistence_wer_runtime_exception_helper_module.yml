@@ -22,6 +22,9 @@ logsource:
 detection:
     selection:
         TargetObject|contains: '\Microsoft\Windows\Windows Error Reporting\RuntimeExceptionHelperModules\'
+    selection_path_traversal:
+        # A value name such as "C:\Program Files\..\Users\Public\x.dll" would otherwise pass the Program Files filter
+        TargetObject|contains: '\..\'
     filter_main_program_files:
         TargetObject|contains:
             - '\RuntimeExceptionHelperModules\C:\Program Files (x86)\'
@@ -37,7 +40,7 @@ detection:
         TargetObject|contains:
             - '\RuntimeExceptionHelperModules\C:\Windows\Microsoft.NET\Framework\'
             - '\RuntimeExceptionHelperModules\C:\Windows\Microsoft.NET\Framework64\'
-    condition: selection and not 1 of filter_main_*
+    condition: selection and (selection_path_traversal or not 1 of filter_main_*)
 falsepositives:
     - Per-user installations of software that registers a crash helper module from the user profile, such as Chromium based browsers (chrome_wer.dll) or Firefox (mozwer.dll)
     - Software installed on a non-system drive
