@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: 35916b02-e20f-43df-add5-364c585be785
-      title: Potential PsExec Staging - Download From Live Sysinternals Via Command Line
+      title: Potential PsExec Download From Live Sysinternals Via Command Line
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
