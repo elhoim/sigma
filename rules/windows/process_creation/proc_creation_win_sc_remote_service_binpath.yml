@@ -5,7 +5,7 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects "sc.exe" being used against a remote computer ("\\host" argument) to create, reconfigure, set the failure action of or start a service while specifying its "binPath=".
+    Detects "sc.exe" being used against a remote computer ("\\host" argument) to create or reconfigure a service while specifying its "binPath=".
     Creating or re-pointing a service on another machine and starting it is the classic way to run a command as SYSTEM over the network with administrative credentials (the technique behind PsExec-style tools); administrators normally manage remote services through management consoles or configuration tooling rather than ad-hoc sc.exe calls with a binary path.
 references:
     - https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/sc-create
@@ -29,16 +29,11 @@ detection:
     selection_img:
         - Image|endswith: '\sc.exe'
         - OriginalFileName: 'sc.exe'
-    selection_remote:
-        CommandLine|contains: ' \\'
+    selection_remote_verb:
+        # The \\server argument must come right after the program name and be followed by create or config, so a local "sc create x binpath= \\share\x.exe" does not match
+        CommandLine|re|i: '^(?:"[^"]+"|\S+)\s+\\\\[^\s\\]+\s+(?:create|config)\s'
     selection_binpath:
         CommandLine|contains: 'binpath='
-    selection_verb:
-        CommandLine|contains:
-            - ' create '
-            - ' config '
-            - ' failure '
-            - ' start '
     condition: all of selection_*
 falsepositives:
     - Administrators deploying or repairing services on remote hosts with sc.exe; deployment scripts from management servers
