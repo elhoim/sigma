@@ -22,6 +22,7 @@ tags:
     - attack.execution
     - attack.stealth
     - attack.t1218.004
+    - detection.threat-hunting
 logsource:
     category: process_creation
     product: windows
@@ -35,4 +36,4 @@ falsepositives:
     - Software setups and deployment agents running InstallUtil, including as SYSTEM through msiexec; filter by exact parent image and command line once baselined
     - Software setups that run InstallUtil in the installing user's context; add the parent installer to the filter
 level: low
-regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_installutil_execution/info.yml
+regression_tests_path: regression_data/rules-threat-hunting/windows/process_creation/proc_creation_win_installutil_execution/info.yml
