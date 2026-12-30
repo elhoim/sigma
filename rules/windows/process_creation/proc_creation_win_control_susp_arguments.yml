@@ -36,6 +36,7 @@ detection:
         CommandLine|contains:
             - '../../..'
             - '.bmp'
+            - '.cpl:.'
             - '.cpl:/'
             - '.cpl:\'
             - '.gif'
