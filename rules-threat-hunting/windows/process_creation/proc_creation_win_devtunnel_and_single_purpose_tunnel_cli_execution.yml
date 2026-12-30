@@ -17,6 +17,7 @@ author: elhoim
 date: 2026-11-09
 tags:
     - attack.command-and-control
+    - attack.t1105
     - attack.t1572
     - detection.threat-hunting
 logsource:
