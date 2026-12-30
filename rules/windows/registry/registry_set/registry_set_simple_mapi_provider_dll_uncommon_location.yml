@@ -24,8 +24,12 @@ detection:
             - '\DLLPath'
             - '\DLLPathEx'
     selection_traversal:
-        # A path such as C:\Program Files\..\Users\<user>\x.dll would otherwise pass the location filters
-        Details|contains: '\..\'
+        # A path such as C:\Program Files\..\Users\<user>\x.dll would otherwise pass the location filters (Windows also accepts forward slashes)
+        Details|contains:
+            - '\..\'
+            - '\../'
+            - '/..\'
+            - '/../'
     filter_main_protected_locations:
         Details|startswith:
             - '"C:\Program Files (x86)\'
@@ -38,7 +42,7 @@ detection:
             - 'C:\Program Files\'
     filter_main_system_folder:
         # Only a DLL directly in System32 or SysWOW64: some of their subfolders (e.g. Tasks, spool\drivers\color) are writable by standard users
-        Details|re|i: '^"?(?:C:\\Windows|%SystemRoot%)\\(?:System32|SysWOW64)\\[^\\"]+\.dll"?$'
+        Details|re|i: '^"?(?:C:\\Windows|%SystemRoot%)\\(?:System32|SysWOW64)\\[^\\/"]+\.dll"?$'
     filter_main_bare_system_name:
         Details: 'mapi32.dll'
     condition: selection and (selection_traversal or not 1 of filter_main_*)
