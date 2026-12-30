@@ -21,29 +21,21 @@ tags:
     - attack.t1059.001
     - attack.t1189
     - attack.t1204.004
+    - detection.emerging-threats
 logsource:
     product: windows
     category: ps_script
     definition: 'Requirements: Script Block Logging must be enabled'
 detection:
-    selection_output:
-        ScriptBlockText|contains:
-            - 'Clear-Host'
-            - 'cls;'
-            - 'echo '
-            - 'Write-Host'
-            - 'Write-Output'
-            - 'Write-Warning'
-            - 'WriteLine('
-    selection_lure:
+    selection:
         ScriptBlockText|contains:
             - 'Cloudflare ID:'
             - 'Cloudflare Services respond'
             - 'Cloudflare verification'
             - 'I am not a robot'
             - "I'm not a robot"
-    condition: all of selection_*
+    condition: selection
 falsepositives:
     - Security awareness or phishing simulation exercises that replay the lure script
 level: high
-regression_tests_path: regression_data/rules/windows/powershell/powershell_script/posh_ps_susp_terminalfix_cloudflare_lure/info.yml
+regression_tests_path: regression_data/rules-emerging-threats/2026/TA/TerminalFix/posh_ps_susp_terminalfix_cloudflare_lure/info.yml
