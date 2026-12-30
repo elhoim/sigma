@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: be1694b2-b578-4db8-9225-3737601f0140
-      title: Potential Process Injection - Child Process Of Childless Service Host
+      title: Potential Process Injection Into Childless Service Host
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx

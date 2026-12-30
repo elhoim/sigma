@@ -1,4 +1,4 @@
-title: Potential Process Injection - Child Process Of Childless Service Host
+title: Potential Process Injection Into Childless Service Host
 id: be1694b2-b578-4db8-9225-3737601f0140
 related:
     - id: 96036718-71cc-4027-a538-d1587e0006a7
@@ -18,7 +18,7 @@ date: 2026-11-09
 tags:
     - attack.privilege-escalation
     - attack.stealth
-    - attack.t1055.012
+    - attack.t1055
 logsource:
     category: process_creation
     product: windows
@@ -29,7 +29,6 @@ detection:
             - ' -s AppHostSvc'
             - ' -s BthAvctpSvc'
             - ' -s camsvc'
-            - ' -s cdbhsvc'
             - ' -s CDPSvc'
             - ' -s CryptSvc'
             - ' -s CscService'
