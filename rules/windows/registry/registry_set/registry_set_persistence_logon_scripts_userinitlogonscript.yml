@@ -6,7 +6,7 @@ related:
 status: experimental
 description: |
     Detects the creation of the "UserInitLogonScript" or "UserInitLogonServer" values under an "Environment" registry key.
-    Winlogon normally passes these two variables to "userinit.exe" in the process environment to name the account logon script and the server that holds it. They are not expected as persistent environment variables. When they are stored in the registry, "userinit.exe" runs "\\<UserInitLogonServer>\NETLOGON\<UserInitLogonScript>" at each logon of the user.
+    Winlogon normally passes these two variables to "userinit.exe" in the process environment to name the account logon script and the server that holds it. They are not expected as persistent environment variables. When they are stored in the registry, "userinit.exe" uses them at each logon of the user to locate and run a logon script, "UserInitLogonServer" naming the server and "UserInitLogonScript" the script location.
 references:
     - https://www.hexacorn.com/blog/2014/11/14/beyond-good-ol-run-key-part-18/
     - https://www.hexacorn.com/blog/2016/05/27/beyond-good-ol-run-key-part-38/
