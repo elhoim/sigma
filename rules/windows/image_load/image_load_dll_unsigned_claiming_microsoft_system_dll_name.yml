@@ -6,6 +6,8 @@ description: |
     Genuine copies of these libraries are Authenticode or catalog signed by Microsoft. A DLL that copies their version information but has no valid signature is a planted library whose metadata was forged to look legitimate in process and module listings.
 references:
     - https://adversarial-detection-engineering.github.io/ofndb/gotchas/
+    - https://www.wietzebeukema.nl/blog/hijacking-dlls-in-windows
+    - https://hijacklibs.net/
     - https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
 author: elhoim
 date: 2026-11-09
@@ -52,8 +54,16 @@ detection:
             - 'ntdll.dll'
             - 'advapi32.dll'
             - 'user32.dll'
-    condition: selection
+    filter_optional_dxvk:
+        # DXVK (Direct3D to Vulkan translation layer used for games) ships unsigned dxgi.dll, d3d9.dll and d3d11.dll whose version resource keeps the Microsoft OriginalFilename
+        Company: 'DXVK'
+        OriginalFileName:
+            - 'd3d9.dll'
+            - 'd3d11.dll'
+            - 'dxgi.dll'
+    condition: selection and not 1 of filter_optional_*
 falsepositives:
     - Unsigned redistributions of Microsoft runtime DLLs bundled with third-party or portable software (rare for the listed libraries)
+    - Graphics wrappers and injectors other than DXVK that ship an unsigned dxgi.dll, d3d9.dll or d3d11.dll with the Microsoft OriginalFilename
 level: medium
 regression_tests_path: regression_data/rules/windows/image_load/image_load_dll_unsigned_claiming_microsoft_system_dll_name/info.yml
