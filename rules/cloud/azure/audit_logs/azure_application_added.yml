@@ -22,7 +22,7 @@ logsource:
     service: auditlogs
 detection:
     selection:
-        properties.message: 'Add application'
+        operationName: 'Add application'
     condition: selection
 falsepositives:
     - Legitimate application registrations by developers and administrators

@@ -25,8 +25,8 @@ logsource:
     service: auditlogs
 detection:
     selection:
-        targetResources.type: 'User'
-        properties.message:
+        properties.targetResources.type: 'User'
+        operationName:
             - 'Add scoped member to role'
             - 'Add member to role scoped over Restricted Management Administrative Unit'
     condition: selection

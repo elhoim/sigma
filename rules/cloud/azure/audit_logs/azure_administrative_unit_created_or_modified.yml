@@ -25,7 +25,7 @@ logsource:
     service: auditlogs
 detection:
     selection:
-        properties.message:
+        operationName:
             - 'Add administrative unit'
             - 'Update administrative unit'
             - 'Restore administrative unit'

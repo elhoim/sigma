@@ -22,7 +22,7 @@ logsource:
     service: auditlogs
 detection:
     selection:
-        properties.message:
+        operationName:
             - 'Create custom task extension'
             - 'Create workflow'
     condition: selection

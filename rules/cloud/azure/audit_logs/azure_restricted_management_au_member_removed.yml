@@ -21,7 +21,7 @@ logsource:
     service: auditlogs
 detection:
     selection:
-        properties.message: 'Remove member from restricted management administrative unit'
+        operationName: 'Remove member from restricted management administrative unit'
     condition: selection
 falsepositives:
     - Legitimate removal of accounts that no longer require protection
