@@ -9,6 +9,7 @@ description: |
 references:
     - https://www.hexacorn.com/blog/2014/01/10/beyond-good-ol-run-key-part-6-2/
     - https://www.hexacorn.com/blog/2016/10/21/beyond-good-ol-run-key-part-48/
+    - https://github.com/dragokas/hijackthis/blob/aeb66f011ea11bc72b1e37752e5faa5f4b2a3614/src/modMain_2.bas#L1346-L1401
 author: elhoim
 date: 2026-11-12
 tags:
