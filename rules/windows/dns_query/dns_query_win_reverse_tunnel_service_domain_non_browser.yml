@@ -97,8 +97,8 @@ detection:
             - 'C:\Program Files (x86)\BraveSoftware\Brave-Browser\Application\'
         Image|endswith: '\brave.exe'
     filter_optional_opera:
-        # C:\Users\<user>\AppData\Local\Programs\Opera[ GX]\[<version>\]opera.exe
-        Image|re: '(?i)^C:\\Users\\[^\\]+\\AppData\\Local\\Programs\\Opera( GX)?\\([0-9.]+\\)?opera\.exe$'
+        # C:\Users\<user>\AppData\Local\Programs\Opera[ GX| beta| developer]\[<version>\]opera.exe
+        Image|re: '(?i)^C:\\Users\\[^\\]+\\AppData\\Local\\Programs\\Opera( GX| beta| developer)?\\([0-9.]+\\)?opera\.exe$'
     filter_optional_vivaldi:
         Image|startswith: 'C:\Users\'
         Image|endswith: '\AppData\Local\Vivaldi\Application\vivaldi.exe'
