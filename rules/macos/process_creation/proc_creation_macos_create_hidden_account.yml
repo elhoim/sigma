@@ -1,4 +1,4 @@
-title: Hidden User Creation
+title: Potential Hidden User Creation
 id: b22a5b36-2431-493a-8be1-0bae56c28ef3
 status: test
 description: Detects creation of a hidden user account on macOS (UniqueID < 500) or with IsHidden option
