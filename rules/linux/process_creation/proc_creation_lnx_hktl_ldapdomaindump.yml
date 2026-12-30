@@ -8,7 +8,7 @@ description: |
     Detects the execution of "ldapdomaindump", an Active Directory information dumper via LDAP that collects users, groups, computers, trusts and policies into HTML, JSON and grepable files.
     It is commonly used by adversaries and penetration testers for domain reconnaissance.
 references:
-    - https://github.com/dirkjanm/ldapdomaindump
+    - https://github.com/dirkjanm/ldapdomaindump/blob/d559463eb29857f2660bf3867bfb9f8610d1ddb1/README.md
     - https://www.thehacker.recipes/ad/recon/ldap
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1087.002/T1087.002.md
     - https://www.fox-it.com/nl/research/relaying-credentials-everywhere-with-ntlmrelayx/
