@@ -2,7 +2,7 @@ title: Active Directory Query Or Modification Via OpenLDAP Client Utilities
 id: 0cd51b2c-2f8f-42fb-8247-94ef2106b887
 status: experimental
 description: |
-    Detects OpenLDAP client utilities ("ldapsearch", "ldapadd", "ldapmodify") querying or modifying an Active Directory directory from a Linux host with a simple bind password supplied on the command line.
+    Detects OpenLDAP client utilities ("ldapsearch", "ldapadd", "ldapmodify") querying or modifying an Active Directory directory from a Linux host with a simple bind password supplied on the command line ("-w") or read from a file ("-y").
     Adversaries with domain credentials use these utilities to enumerate users and groups or to create accounts in Active Directory from Linux footholds.
     Hunt for such queries from hosts that are not known identity management or directory administration servers, and for account creation ("ldapadd") following user or group enumeration from the same host or account.
 references:
@@ -31,7 +31,9 @@ detection:
             - '/ldapmodify'
             - '/ldapsearch'
     selection_bind_password:
-        CommandLine|contains: ' -w '
+        CommandLine|contains:
+            - ' -w' # Also covers the attached form "-wPASSWORD"
+            - ' -y ' # Simple bind password read from a file
     selection_ad:
         CommandLine|contains:
             - 'CN=Users'
