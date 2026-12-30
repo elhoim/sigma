@@ -21,11 +21,12 @@ detection:
     selection_stop:
         CommandLine|contains: 'Stop-VM'
     selection_turnoff:
-        # -TurnOff or any abbreviation of it (no other Stop-VM parameter starts with T)
-        CommandLine|re|i: '\s-t(?:u(?:r(?:n(?:o(?:f(?:f)?)?)?)?)?)?(?:\s|:|$)'
+        # -TurnOff or any abbreviation of it (no other Stop-VM parameter starts with T); PowerShell also accepts en, em and horizontal-bar dashes
+        CommandLine|re|i: '\s[-–—―]t(?:u(?:r(?:n(?:o(?:f(?:f)?)?)?)?)?)?(?:[\s:;|)}"'']|$)'
     selection_bulk:
         - CommandLine|contains: 'Get-VM'
-        - CommandLine|re|i: 'Stop-VM\s+(?:-n(?:a(?:m(?:e)?)?)?\s+)?["'']?\*["'']?(?:\s|$)' # Stop-VM * or Stop-VM -Name *
+        # A bare * argument anywhere after Stop-VM: Stop-VM *, Stop-VM -Force -Name *, Stop-VM -VMName:*
+        - CommandLine|re|i: 'Stop-VM\s(?:.*[\s:])?["'']?\*["'']?(?:[\s;|)}"'']|$)'
     condition: all of selection_*
 falsepositives:
     - Host maintenance scripts that hard power off all virtual machines before a planned host shutdown
