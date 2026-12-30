@@ -2,11 +2,13 @@ title: Potential Browser Extension Sideloading - Extension Package Created By No
 id: 2c1ffc3c-00b0-47a7-8bd4-90b4a4a3d331
 status: experimental
 description: |
-    Detects a Firefox extension package (".xpi") being written into a Firefox profile "Extensions" folder, or a Chromium extension package (".crx") being written into a Chromium "User Data" profile, by a process that is not the browser itself.
-    Browsers write these files when the user installs an add-on from the store; malware, adware and post-exploitation scripts drop them directly into the profile (or register them through a policy) to install a cookie or credential stealing extension without the store review and the user's consent.
+    Detects a Firefox extension package (".xpi") being written into a Firefox profile "Extensions" folder, or a Chromium extension package (".crx") being written below a user's local AppData folder or "ProgramData", by a process that is not the browser itself.
+    Browsers write these files when the user installs an add-on from the store; malware, adware and post-exploitation scripts drop them on disk (for example "AppData\Local\ChromeExtensionCache\" or "ProgramData\Google\") and register them through the per-user "Extensions" registry key or an extension policy to install a cookie or credential stealing extension without the store review and the user's consent.
 references:
     - https://developer.chrome.com/docs/extensions/how-to/distribute/install-extensions
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/persistence_browser_extension_install.toml
+    - https://hunt.io/blog/decoy-docs-and-malicious-browser-extensions-a-closer-look-at-a-multi-layered-threat
+    - https://sealkisnotklaes.fr/articles/web-extension-abusing-chrome/
 author: elhoim
 date: 2026-11-09
 tags:
@@ -23,12 +25,12 @@ detection:
             - '\Extensions\'
         TargetFilename|endswith: '.xpi'
     selection_chromium:
-        TargetFilename|contains|all:
+        TargetFilename|contains:
+            - ':\ProgramData\'
             - '\AppData\Local\'
-            - '\User Data\'
         TargetFilename|endswith: '.crx'
     filter_main_browsers:
-        Image|re|i: '^[A-Za-z]:\\(?:Program Files(?: \(x86\))?\\(?:[^\\]+\\)+|Users\\[^\\]+\\AppData\\Local\\(?:(?:Google\\Chrome|Microsoft\\Edge|BraveSoftware\\Brave-Browser|Vivaldi|Chromium)\\Application\\|Mozilla Firefox\\|Programs\\(?:Opera|Opera GX|Waterfox|LibreWolf)\\(?:[0-9.]+\\)?))(?:firefox|thunderbird|waterfox|librewolf|chrome|msedge|brave|opera|vivaldi|chromium)\.exe$'
+        Image|re|i: '^[A-Za-z]:\\(?:Program Files(?: \(x86\))?\\(?:[^\\]+\\)+|Users\\[^\\]+\\AppData\\Local\\(?:(?:Google\\Chrome|Microsoft\\Edge|BraveSoftware\\Brave-Browser|Vivaldi|Chromium)\\Application\\|Mozilla Firefox\\|Programs\\(?:Opera|Opera GX)\\(?:[0-9.]+\\)?))(?:firefox|thunderbird|waterfox|librewolf|chrome|msedge|brave|opera|vivaldi|chromium)\.exe$'
     filter_main_installers:
         Image:
             - 'C:\Windows\System32\msiexec.exe'
