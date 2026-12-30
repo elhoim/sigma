@@ -2,7 +2,7 @@ title: Suspicious Bulk Force Stop Of Hyper-V Virtual Machines Via PowerShell
 id: 4340f78c-ad2c-4b66-b30c-7e039a1260cd
 status: experimental
 description: |
-    Detects a PowerShell command line that pipes the Hyper-V "Get-VM" inventory into "Stop-VM" with the "-TurnOff" switch, which hard powers off every virtual machine on the host at once without a guest shutdown.
+    Detects a PowerShell command line that pipes the Hyper-V "Get-VM" inventory into "Stop-VM", or runs "Stop-VM *", with the "-TurnOff" switch (or an abbreviation such as "-T"), which hard powers off every virtual machine on the host at once without a guest shutdown.
     Ransomware affiliates run this one-liner on Hyper-V hosts right before encrypting the virtual disk files, because running VMs keep their VHDX files locked.
     Administrators stop individual machines or use graceful shutdowns; a forced bulk power-off of all VMs is a strong pre-encryption indicator.
 references:
@@ -18,12 +18,15 @@ logsource:
     category: process_creation
     product: windows
 detection:
-    selection:
-        CommandLine|contains|all:
-            - 'Get-VM'
-            - 'Stop-VM'
-            - '-TurnOff'
-    condition: selection
+    selection_stop:
+        CommandLine|contains: 'Stop-VM'
+    selection_turnoff:
+        # -TurnOff or any abbreviation of it (no other Stop-VM parameter starts with T)
+        CommandLine|re|i: '\s-t(?:u(?:r(?:n(?:o(?:f(?:f)?)?)?)?)?)?(?:\s|:|$)'
+    selection_bulk:
+        - CommandLine|contains: 'Get-VM'
+        - CommandLine|re|i: 'Stop-VM\s+(?:-n(?:a(?:m(?:e)?)?)?\s+)?["'']?\*["'']?(?:\s|$)' # Stop-VM * or Stop-VM -Name *
+    condition: all of selection_*
 falsepositives:
     - Host maintenance scripts that hard power off all virtual machines before a planned host shutdown
 level: high
