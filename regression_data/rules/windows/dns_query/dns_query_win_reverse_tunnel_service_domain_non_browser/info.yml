@@ -4,7 +4,7 @@ date: 2026-11-12
 author: elhoim
 rule_metadata:
     - id: 9bb657ac-6660-4c07-bfd7-5a0734c0ac4e
-      title: Potential Reverse Tunnel Usage - DNS Query To Tunnelling Service Domain By Non-Browser Process
+      title: Potential DNS Query To Reverse Tunnel Service Domain By Non-Browser Process
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
