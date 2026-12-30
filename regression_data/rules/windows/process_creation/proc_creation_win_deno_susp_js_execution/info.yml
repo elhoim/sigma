@@ -4,7 +4,7 @@ date: 2026-11-09
 author: elhoim
 rule_metadata:
     - id: 4acba9a4-d4a9-4392-85dc-728040aa7ff4
-      title: Suspicious Inline Or Remote JavaScript Execution Via Deno
+      title: Suspicious Inline JavaScript Execution Via Deno
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
