@@ -1,4 +1,4 @@
-title: Suspicious Nslookup TXT Record Output Fed Into Command Shell FOR Loop
+title: Suspicious Nslookup Output Fed Into Command Shell FOR Loop
 id: 1f4141c2-4c51-4fa9-ae42-4f666138a45c
 related:
     - id: 1b3b01c7-84e9-4072-86e5-fc285a41ff23
@@ -6,6 +6,7 @@ related:
 status: experimental
 description: |
     Detects a cmd.exe command line in which the output of an nslookup TXT (or ANY) record query is parsed by a "for /f" loop, optionally filtered with findstr.
+    It also covers the variant in which the "Name:" line of a default nslookup answer, served by an attacker-controlled DNS server, is extracted by the loop and piped back into cmd.exe.
     This idiom retrieves a payload or a command from DNS TXT records and executes it without a browser, PowerShell or mshta on the command line.
     It is used by ClickFix-style lures that ask the victim to paste a one-liner into the Run dialog, and by loaders that stage their next command over DNS.
     The related rule covers nslookup TXT queries spawned by PowerShell; this rule covers the pure command shell pipeline.
@@ -28,16 +29,17 @@ detection:
         - Image|endswith: '\cmd.exe'
         - OriginalFileName: 'Cmd.Exe'
     selection_nslookup:
-        CommandLine|contains: 'nslookup'
+        # Tolerates cmd.exe caret escapes and quotes inserted between the letters (n^s^l^o^o^k^u^p)
+        CommandLine|re|i: 'n[\^"]*s[\^"]*l[\^"]*o[\^"]*o[\^"]*k[\^"]*u[\^"]*p'
     selection_record_type:
-        CommandLine|contains:
-            - '-q=txt'
-            - '-q=any'
-            - 'type=txt'
-            - 'type=any'
+        CommandLine|re|i: '(?:-q|type)[\^"]*=[\^"]*(?:t[\^"]*x[\^"]*t|a[\^"]*n[\^"]*y)'
     selection_loop:
         CommandLine|contains: 'for /f'
-    condition: all of selection_*
+    selection_name_line_to_shell:
+        # Microsoft Feb 2026 ClickFix variant: nslookup host <server> | findstr "^Name:" | for /f ... do @echo %b" | cmd
+        CommandLine|contains: 'Name:'
+        CommandLine|re: '\|\s*cmd'
+    condition: selection_img and selection_nslookup and selection_loop and (selection_record_type or selection_name_line_to_shell)
 falsepositives:
     - Administrative batch scripts that read configuration values published in DNS TXT records
 level: high

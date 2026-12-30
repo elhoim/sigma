@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: 1f4141c2-4c51-4fa9-ae42-4f666138a45c
-      title: Suspicious Nslookup TXT Record Output Fed Into Command Shell FOR Loop
+      title: Suspicious Nslookup Output Fed Into Command Shell FOR Loop
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
