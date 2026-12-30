@@ -29,6 +29,7 @@ detection:
             - '\powershell.exe'
             - '\pwsh.exe'
             - '\reg.exe'
+            - '\regedit.exe'
             - '\regsvr32.exe'
             - '\rundll32.exe'
             - '\wscript.exe'
