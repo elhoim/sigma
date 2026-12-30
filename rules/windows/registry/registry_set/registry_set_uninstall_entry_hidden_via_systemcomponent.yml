@@ -29,11 +29,15 @@ detection:
         TargetObject|endswith: '\SystemComponent'
         Details: 'DWORD (0x00000001)'
     filter_main_msiexec:
-        # Windows Installer writes ARPSYSTEMCOMPONENT for MSI packages that declare it (runtimes, redistributables, shared components)
+        # Windows Installer service writes ARPSYSTEMCOMPONENT for per-machine MSI packages that declare it (runtimes, redistributables, shared components)
+        # Limited to the service account, so a hidden entry written by msiexec in a user context is still reported
         Image:
             - 'C:\Windows\System32\msiexec.exe'
             - 'C:\Windows\SysWOW64\msiexec.exe'
         TargetObject|contains: '\Uninstall\{'
+        User|contains: # covers many language settings
+            - 'AUTHORI'
+            - 'AUTORI'
     filter_main_edge_webview:
         TargetObject|re: '(?i)^HKLM\\SOFTWARE\\(WOW6432Node\\)?Microsoft\\Windows\\CurrentVersion\\Uninstall\\Microsoft EdgeWebView\\SystemComponent$'
     filter_optional_avira:
