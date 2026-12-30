@@ -5,11 +5,13 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects a DNS query for a public DNS-over-HTTPS resolver hostname of Cloudflare, Google or Quad9, issued by a process that is not a web browser installed under Program Files (or per user) or the Windows DNS client service.
+    Detects a DNS query for a public DNS-over-HTTPS resolver hostname of Cloudflare, Google or Quad9 (other providers such as NextDNS, OpenDNS or AdGuard are out of scope), issued by a process that is not a web browser installed under Program Files (or per user) or the Windows DNS client service.
     Browsers resolve these names when their built-in secure DNS is enabled; any other process doing so is about to tunnel its own name resolution inside HTTPS, which hides the domains it contacts from DNS logging and filtering.
     Malware uses DoH to resolve command and control domains and to exfiltrate data without touching the local resolver.
 references:
     - https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/
+    - https://developers.cloudflare.com/1.1.1.1/setup/
+    - https://docs.quad9.net/services/
     - https://github.com/ByteRay-Labs/Query-Hub/blob/a453fcb09118894840a4e00b0db0f9807ba8441d/queries/DoH_traffic.yml
     - https://securelist.com/what-did-deathstalker-hide-between-two-ferns/99616/
     - https://github.com/sensepost/godoh/blob/f1edcfc473f4571f23af4f9c7df5ae3a5c976133/dnsclient/client.go
@@ -26,13 +28,20 @@ logsource:
 detection:
     selection:
         QueryName:
+            # Cloudflare
             - 'cloudflare-dns.com'
+            - 'family.cloudflare-dns.com'
             - 'mozilla.cloudflare-dns.com'
-            - 'dns.google'
-            - 'dns.quad9.net'
-            - 'dns64.dns.google'
-            - 'dns11.quad9.net'
             - 'one.one.one.one'
+            - 'security.cloudflare-dns.com'
+            # Google
+            - 'dns.google'
+            - 'dns64.dns.google'
+            # Quad9
+            - 'dns.quad9.net'
+            - 'dns10.quad9.net'
+            - 'dns11.quad9.net'
+            - 'dns12.quad9.net'
     filter_main_browsers:
         Image|startswith:
             - 'C:\Program Files\'
