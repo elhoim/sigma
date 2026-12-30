@@ -13,7 +13,7 @@ date: 2026-11-12
 tags:
     - attack.persistence
     - attack.privilege-escalation
-    - attack.t1547
+    - attack.t1546
 logsource:
     category: registry_set
     product: windows
@@ -23,6 +23,9 @@ detection:
             - '\Microsoft\TPG\Recognizers\'
             - '\Microsoft\TPG\System Recognizers\'
         TargetObject|endswith: '\Recognizer dll'
+    selection_path_traversal:
+        # A value such as "C:\Program Files\..\Users\Public\x.dll" would otherwise pass the protected locations filter
+        Details|contains: '\..\'
     filter_main_protected_locations:
         Details|startswith:
             - '%CommonProgramFiles%\'
@@ -34,7 +37,7 @@ detection:
             - 'C:\Program Files (x86)\'
             - 'C:\Program Files\'
             - 'C:\Windows\System32\'
-    condition: selection and not 1 of filter_main_*
+    condition: selection and (selection_path_traversal or not 1 of filter_main_*)
 falsepositives:
     - Third-party handwriting recognition software that is installed outside of the Program Files directories
 level: medium
