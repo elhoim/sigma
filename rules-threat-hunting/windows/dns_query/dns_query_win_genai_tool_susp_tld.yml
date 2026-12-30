@@ -12,7 +12,6 @@ description: |
     Confirm with the domain reputation, the tool's loaded plugins or extensions, and a network connection or file write by the same process right after the query.
 references:
     - https://www.cybercrimeinfocenter.org/top-20-tlds-by-malicious-phishing-domains
-    - https://www.elastic.co/security-labs/elastic-advances-llm-security
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/cross-platform/command_and_control_genai_process_suspicious_tld_connection.toml
 author: elhoim
 date: 2026-11-10
