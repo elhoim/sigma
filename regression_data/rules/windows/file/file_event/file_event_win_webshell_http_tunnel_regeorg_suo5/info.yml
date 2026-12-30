@@ -4,7 +4,7 @@ date: 2026-11-12
 author: elhoim
 rule_metadata:
     - id: 3dfdf05f-3159-46d1-aae4-cfb9ff53bde9
-      title: Potential HTTP Tunnel Webshell File Creation - ReGeorg, Neo-reGeorg, Suo5
+      title: Potential ReGeorg Or Suo5 HTTP Tunnel Webshell File Creation
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
