@@ -9,8 +9,8 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects PowerShell script blocks that decode a Base64 string and feed it to a Deflate or GZip decompression stream.
-    This "FromBase64String" + "DeflateStream"/"GzipStream" + "Decompress" pattern is the standard way loaders and offensive frameworks embed a compressed second stage inside a script to shrink it and hide its content from keyword inspection.
+    Detects PowerShell script blocks that decode a Base64 string and feed it to a Deflate, GZip, ZLib or Brotli decompression stream (the last two exist from .NET 6, i.e. PowerShell 7).
+    This "FromBase64String" + "DeflateStream"/"GzipStream" (or "ZLibStream"/"BrotliStream") + "Decompress" pattern is the standard way loaders and offensive frameworks embed a compressed second stage inside a script to shrink it and hide its content from keyword inspection.
     Unlike the Invoke-Obfuscation COMPRESS rule, this rule does not require the "New-Object"/"StreamReader"/"ReadToEnd" wrapper and therefore also matches loaders that use the .NET stream API directly.
     Limitation: a script that passes the numeric compression mode (e.g. "GzipStream($ms, 0)") instead of the "Decompress" name is not detected.
 references:
@@ -33,8 +33,10 @@ logsource:
 detection:
     selection_stream:
         ScriptBlockText|contains:
+            - 'IO.Compression.BrotliStream'
             - 'IO.Compression.DeflateStream'
             - 'IO.Compression.GzipStream'
+            - 'IO.Compression.ZLibStream'
     selection_decode:
         ScriptBlockText|contains|all:
             - 'FromBase64String'
