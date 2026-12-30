@@ -25,17 +25,31 @@ detection:
             - '/etc/rc.common'
             - '/etc/rc.d/rc.local'
             - '/etc/rc.local'
-    selection_writer:
+    selection_writer_dest_img:
         Image|endswith:
             - '/cp'
-            - '/dd'
             - '/gnucp' # Ubuntu 25.10+ (rust-coreutils): /usr/bin/cp and /usr/bin/mv resolve to gnucp and gnumv
             - '/gnumv'
             - '/install'
             - '/ln'
             - '/mv'
-            - '/sed'
             - '/tee'
+    selection_writer_dest_cli:
+        # The RC script is the destination (last argument), not a source being read or backed up
+        CommandLine|endswith:
+            - '/etc/rc.common'
+            - '/etc/rc.d/rc.local'
+            - '/etc/rc.local'
+    selection_writer_sed_img:
+        Image|endswith: '/sed'
+    selection_writer_sed_cli:
+        CommandLine|contains:
+            - ' -i'
+            - ' --in-place'
+    selection_writer_dd_img:
+        Image|endswith: '/dd'
+    selection_writer_dd_cli:
+        CommandLine|contains: 'of=/etc/rc.'
     selection_chmod_img:
         Image|endswith: '/chmod'
     selection_chmod_cli:
@@ -57,7 +71,7 @@ detection:
         CommandLine|contains:
             - '>/etc/rc.'
             - '> /etc/rc.'
-    condition: selection_target and (selection_writer or all of selection_chmod_* or all of selection_shell_*)
+    condition: selection_target and (all of selection_writer_dest_* or all of selection_writer_sed_* or all of selection_writer_dd_* or all of selection_chmod_* or all of selection_shell_*)
 falsepositives:
     - Administrators or configuration management tools maintaining legacy boot scripts
 level: medium
