@@ -31,9 +31,8 @@ detection:
             - '/ldapmodify'
             - '/ldapsearch'
     selection_bind_password:
-        CommandLine|contains:
-            - ' -w' # Also covers the attached form "-wPASSWORD"
-            - ' -y ' # Simple bind password read from a file
+        # Case-sensitive: "-w PASS" / "-wPASS", "-W" (prompt) or "-y FILE" / "-yFILE", but not the SASL options "-Y" and "-X"
+        CommandLine|re: '\s-[wWy]'
     selection_ad:
         CommandLine|contains:
             - 'CN=Users'
