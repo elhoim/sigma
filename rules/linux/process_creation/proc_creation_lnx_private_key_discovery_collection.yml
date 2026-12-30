@@ -2,7 +2,8 @@ title: Potential Private Key Material Discovery Or Collection Via CLI - Linux
 id: 98576949-8bd9-4d9b-8555-b0e55571b0e3
 status: experimental
 description: |
-    Detects command line utilities searching for, copying or archiving private key material such as SSH private keys, GnuPG keyrings, WireGuard configurations or TLS private key files.
+    Detects command line utilities searching for, copying or archiving private key material.
+    Examples are SSH private keys, GnuPG keyrings, WireGuard configurations and TLS private key files.
     Also detects dumping the private key of a WireGuard interface via "wg showconf" or "wg show <interface> private-key".
     Adversaries collect private keys to authenticate to other systems, decrypt data or impersonate services.
 references:
