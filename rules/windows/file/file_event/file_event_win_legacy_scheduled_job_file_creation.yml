@@ -6,7 +6,7 @@ related:
 status: experimental
 description: |
     Detects the creation of a legacy Task Scheduler 1.0 job file (.job) in the C:\Windows\Tasks directory.
-    Modern Windows stores scheduled tasks as XML under System32\Tasks; a .job file is only written by the deprecated AT command or the Task Scheduler 1.0 COM interfaces (ITaskScheduler), which malware and offensive tooling still use because the resulting job is less visible in the Task Scheduler console and bypasses detections that watch the XML task store.
+    Modern Windows stores scheduled tasks as XML under System32\Tasks; a .job file is only written through the deprecated Task Scheduler 1.0 COM interfaces (ITaskScheduler), which malware and offensive tooling still use because the resulting job is less visible in the Task Scheduler console and bypasses detections that watch the XML task store.
     The related hunting rule records every file written to the task directories; this rule is limited to the legacy job format.
 references:
     - https://learn.microsoft.com/en-us/windows/win32/taskschd/task-scheduler-1-0-interfaces
