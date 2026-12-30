@@ -1,8 +1,6 @@
 title: Suspicious ADIDNS Wildcard Or WPAD Record Creation
 id: 6c8f3c74-884b-4540-b1ec-a60e7564bdbb
 related:
-    - id: 7dafdbfb-ff13-43fa-89d2-33bef458f8bd
-      type: similar
     - id: b07e58cf-cacc-4135-8473-ccb2eba63dd2
       type: similar
 status: experimental
