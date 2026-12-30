@@ -7,7 +7,7 @@ references:
     - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc771151(v=ws.11)
 author: Nasreddine Bencherchali (Nextron Systems)
 date: 2022-06-20
-modified: 2026-11-06
+modified: 2026-09-24
 tags:
     - attack.stealth
     - attack.t1218
