@@ -5,7 +5,7 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects a service recovery program ("FailureCommand" value of a service key) that uses a command shell, a script host, a proxy execution binary, a URL or a program in a user writable directory.
+    Detects a service recovery program ("FailureCommand" value of a service key) that uses a command shell, a script host, a proxy execution binary, a URL, or a program in a user writable directory or on a UNC path (also when written with an environment variable such as "%TEMP%").
     The Service Control Manager runs this command, by default as SYSTEM, when the service fails and its failure actions include "run a program". The action can be delayed, and a service can be made to fail on purpose, which separates the configuration from the execution.
     Unlike command line based detections of "sc.exe failure" or "reg.exe add", this rule also covers changes made through the ChangeServiceConfig2 API, which are written by "services.exe".
 references:
@@ -28,26 +28,36 @@ detection:
         TargetObject|contains: '\Services\'
         TargetObject|endswith: '\FailureCommand'
     selection_value:
-        Details|contains:
-            - ':\PerfLogs\'
-            - ':\ProgramData\'
-            - ':\Temp\'
-            - ':\Users\'
-            - ':\Windows\Tasks\'
-            - ':\Windows\Temp\'
-            - 'bitsadmin'
-            - 'certutil'
-            - 'cmd /c'
-            - 'cmd.exe'
-            - 'cscript'
-            - 'http://'
-            - 'https://'
-            - 'mshta'
-            - 'powershell'
-            - 'pwsh'
-            - 'regsvr32'
-            - 'rundll32'
-            - 'wscript'
+        - Details|contains:
+              - '%APPDATA%'
+              - '%LOCALAPPDATA%'
+              - '%ProgramData%'
+              - '%PUBLIC%'
+              - '%TEMP%'
+              - '%TMP%'
+              - '%USERPROFILE%'
+              - ':\PerfLogs\'
+              - ':\ProgramData\'
+              - ':\Temp\'
+              - ':\Users\'
+              - ':\Windows\Tasks\'
+              - ':\Windows\Temp\'
+              - 'bitsadmin'
+              - 'certutil'
+              - 'cmd /c'
+              - 'cmd.exe'
+              - 'cscript'
+              - 'http://'
+              - 'https://'
+              - 'mshta'
+              - 'powershell'
+              - 'pwsh'
+              - 'regsvr32'
+              - 'rundll32'
+              - 'wscript'
+        - Details|startswith: # UNC path
+              - '\\\\'
+              - '"\\\\'
     condition: all of selection_*
 falsepositives:
     - Software agents that register a batch or PowerShell recovery script for their own service
