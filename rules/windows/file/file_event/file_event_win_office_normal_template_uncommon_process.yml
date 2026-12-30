@@ -2,7 +2,7 @@ title: Potential Persistence Via Word Normal Template Written By Uncommon Proces
 id: a9f63518-3e49-4032-8578-9a32c56ae320
 status: experimental
 description: |
-    Detects the creation of the global template of Word "Normal.dotm" or of Outlook "NormalEmail.dotm" in the user templates directory by a process other than Word or Outlook.
+    Detects the creation of the global template of Word "Normal.dotm" or of Outlook "NormalEmail.dotm" in the user templates directory, or of "Normal.dotm" in the Office16 installation folder that Word searches first, by a process other than Word or Outlook.
     The macros stored in the global template are loaded each time Word starts and run without the usual macro warning.
     An attacker can replace the template with a prepared file in order to obtain persistence.
     The personal macro workbook of Excel in the XLSTART folder is covered by the rule "Uncommon File Created In Office Startup Folder".
@@ -24,6 +24,7 @@ detection:
         TargetFilename|endswith:
             - '\AppData\Roaming\Microsoft\Templates\Normal.dotm'
             - '\AppData\Roaming\Microsoft\Templates\NormalEmail.dotm'
+            - '\Microsoft Office\root\Office16\Normal.dotm' # Word 2016+ looks here first (search-order hijack)
     filter_main_office:
         Image|startswith:
             - 'C:\Program Files (x86)\Microsoft Office\'
