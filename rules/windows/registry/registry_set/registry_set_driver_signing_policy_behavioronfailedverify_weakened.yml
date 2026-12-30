@@ -31,7 +31,7 @@ detection:
             - 'AUTORI'
     condition: selection and not 1 of filter_optional_*
 falsepositives:
-    - Group Policy refreshes (gpsvc in svchost.exe) that apply the policy under an account other than SYSTEM, or on systems where the optional Group Policy filter is removed
+    - Group Policy (gpsvc in svchost.exe) applying the "Code signing for driver packages" setting with Ignore or Warn, in environments that do not use the optional Group Policy filter
     - Administrators lowering the policy on test systems to install unsigned development drivers
 level: medium
 regression_tests_path: regression_data/rules/windows/registry/registry_set/registry_set_driver_signing_policy_behavioronfailedverify_weakened/info.yml
