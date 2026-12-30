@@ -4,7 +4,7 @@ date: 2026-11-12
 author: elhoim
 rule_metadata:
     - id: c7e7f0fd-4146-4bd9-9437-05f7eb9bd7a0
-      title: Potential Persistence Via The Bat! Plug-In Configuration File Modification
+      title: Potential Persistence Via The Bat! Plugin Configuration File Creation
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
