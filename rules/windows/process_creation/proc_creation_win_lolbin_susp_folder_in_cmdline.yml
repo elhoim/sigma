@@ -15,6 +15,9 @@ references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_from_unusual_path_cmdline.toml
     - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a
     - https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a
+    - https://thedfirreport.com/2020/10/18/ryuk-in-5-hours/
+    - https://www.ibm.com/think/x-force/trickbot-group-systematically-attacking-ukraine
+    - https://www.trendmicro.com/en_us/research/26/c/dissecting-a-warlock-attack.html
 author: elhoim
 date: 2026-11-09
 tags:
@@ -63,6 +66,7 @@ detection:
               - 'wscript.exe'
     selection_cli:
         CommandLine|contains:
+            - ':\$Recycle.Bin\'
             - ':\AMD\Temp\'
             - ':\Intel\'
             - ':\PerfLogs\'
@@ -126,12 +130,16 @@ detection:
             - ':\Windows\Vss\'
             - ':\Windows\WaaS\'
             - ':\Windows\wlansvc\'
-    condition: all of selection_*
+    filter_main_speech_cpl:
+        # Speech Recognition control panel applet opened from Control Panel
+        Image: 'C:\Windows\System32\rundll32.exe'
+        CommandLine|re|i: '^"?C:\\Windows\\System32\\rundll32\.exe"?\s+(?:"?C:\\Windows\\System32\\)?shell32\.dll"?,Control_RunDLL\s+"?C:\\Windows\\System32\\Speech\\SpeechUX\\sapi\.cpl"?,?\s*$'
+    condition: all of selection_* and not 1 of filter_main_*
 falsepositives:
     - Built-in troubleshooters and the Windows servicing stack that reference their own scripts and logs under "C:\Windows\diagnostics\system" or "C:\Windows\Logs\CBS"
     - Administrative scripts and logging commands that read or write under the matched Windows subfolders (for example log collection scripts redirecting output to "C:\Windows\Logs")
     - Vendor installers staging helper scripts in "C:\Intel" or "C:\Users\Public"
-    - Opening the Speech Recognition control panel (rundll32.exe loading "C:\Windows\System32\Speech\SpeechUX\sapi.cpl")
+    - Opening the Speech Recognition control panel (rundll32.exe loading "C:\Windows\System32\Speech\SpeechUX\sapi.cpl") with a command line other than the standard Control_RunDLL form excluded by the filter
     - OEM image deployment steps run by "windeploy.exe" or OEM scripts (for example "C:\Windows\Setup\Scripts\SetupComplete.cmd", "powercfg" logging to "C:\Windows\INF\PowerPlan.log" or "regsvr32" of "C:\Windows\Help\OEM\scripts\checkmui.dll")
 level: medium
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_lolbin_susp_folder_in_cmdline/info.yml
