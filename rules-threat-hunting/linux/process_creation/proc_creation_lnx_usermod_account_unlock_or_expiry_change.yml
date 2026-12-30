@@ -1,12 +1,13 @@
-title: Account Unlocked Or Expiration Changed Via Usermod Or Chage
+title: Account Unlocked Or Expiration Changed Via Usermod, Chage Or Passwd
 id: 20019d91-00dd-4ac9-8c25-76766315fe4a
 status: experimental
 description: |
-    Detects "usermod" or "chage" unlocking a local account or changing its expiration date.
+    Detects "usermod", "chage" or "passwd" unlocking a local account, or "usermod" or "chage" changing its expiration date.
     Adversaries reactivate locked or expired local accounts to regain access with credentials that are no longer monitored.
 references:
     - https://www.man7.org/linux/man-pages/man8/usermod.8.html
     - https://www.man7.org/linux/man-pages/man1/chage.1.html
+    - https://www.man7.org/linux/man-pages/man1/passwd.1.html
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1078.003/T1078.003.md
 author: elhoim
 date: 2026-10-01
@@ -38,7 +39,13 @@ detection:
             - ' -E '
             - ' --expiredate '
             - ' --expiredate='
-    condition: all of selection_usermod_* or all of selection_chage_*
+    selection_passwd_img:
+        Image|endswith: '/passwd'
+    selection_passwd_cli:
+        CommandLine|contains:
+            - ' -u '
+            - ' --unlock '
+    condition: all of selection_usermod_* or all of selection_chage_* or all of selection_passwd_*
 falsepositives:
     - Administrators managing account lifecycle
 level: low
