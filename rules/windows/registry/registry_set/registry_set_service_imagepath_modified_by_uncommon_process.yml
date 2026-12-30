@@ -3,8 +3,6 @@ id: f9d72f13-c8c1-4e45-9e7e-957f82d3c5ff
 related:
     - id: a07f0359-4c90-4dc4-a681-8ffea40b4f47
       type: similar
-    - id: 5adcf019-d057-44c8-97aa-0f8d63627af9
-      type: similar
 status: experimental
 description: |
     Detects a change of a service's "ImagePath" registry value made by a process other than the Service Control Manager ("services.exe"), the Windows servicing and driver installation components, or an application installed under Program Files.
