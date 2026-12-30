@@ -62,19 +62,26 @@ detection:
             - ' uucp'
             - ' www-data'
     filter_main_nologin:
+        # /bin/sync is the default shell of the 'sync' account on Debian-based systems
         CommandLine|contains:
             - ' -s /bin/false'
             - ' -s /bin/nologin'
+            - ' -s /bin/sync'
             - ' -s /usr/bin/false'
             - ' -s /usr/bin/nologin'
+            - ' -s /usr/bin/sync'
             - ' --shell /bin/false'
             - ' --shell /bin/nologin'
+            - ' --shell /bin/sync'
             - ' --shell /usr/bin/false'
             - ' --shell /usr/bin/nologin'
+            - ' --shell /usr/bin/sync'
             - ' --shell=/bin/false'
             - ' --shell=/bin/nologin'
+            - ' --shell=/bin/sync'
             - ' --shell=/usr/bin/false'
             - ' --shell=/usr/bin/nologin'
+            - ' --shell=/usr/bin/sync'
     condition: all of selection_* and not 1 of filter_main_*
 falsepositives:
     - Unlikely
