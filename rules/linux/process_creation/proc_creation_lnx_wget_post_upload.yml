@@ -1,4 +1,4 @@
-title: Potential Data Upload Via Wget HTTP POST - Linux
+title: Potential Data Upload Via Wget - Linux
 id: 670b89cb-bd2b-460e-b0ed-cf55d6bc110a
 related:
     - id: cb39d16b-b3b6-4a7a-8222-1cf24b686ffc # Auditd
@@ -35,9 +35,8 @@ detection:
             - '--post-data'
             - '--post-file'
     filter_optional_localhost:
-        CommandLine|contains:
-            - '://127.0.0.1'
-            - '://localhost'
+        # The URL itself must start with the loopback host, so a remote URL carrying "://localhost" in its path or query is not excluded
+        CommandLine|re|i: '(?:^|[\s"''])https?://(?:localhost|127\.0\.0\.1)(?:[:/"''\s]|$)'
     condition: all of selection_* and not 1 of filter_optional_*
 falsepositives:
     - Scripts created by developers and administrators calling web APIs with wget
