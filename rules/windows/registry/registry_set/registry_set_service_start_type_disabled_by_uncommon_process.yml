@@ -27,8 +27,8 @@ logsource:
     product: windows
 detection:
     selection:
-        TargetObject|contains: '\Services\'
-        TargetObject|endswith: '\Start'
+        # Only the Start value of a service key directly under the SCM Services tree
+        TargetObject|re: '(?i)\\System\\(CurrentControlSet|ControlSet[0-9]{3})\\Services\\[^\\]+\\Start$'
         Details:
             - 'DWORD (0x00000003)'
             - 'DWORD (0x00000004)'
