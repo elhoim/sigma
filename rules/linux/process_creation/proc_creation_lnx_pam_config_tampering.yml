@@ -2,7 +2,7 @@ title: Potential PAM Configuration Tampering Via CLI
 id: ea689632-0342-49cb-9b7a-1c9c984efbc2
 status: experimental
 description: |
-    Detects command line utilities modifying Pluggable Authentication Modules (PAM) configuration files in "/etc/pam.d/" or "/etc/pam.conf", or inserting a well-known authentication bypass rule such as "pam_succeed_if.so uid >= 0".
+    Detects command line utilities or shell redirections modifying Pluggable Authentication Modules (PAM) configuration files in "/etc/pam.d/" or "/etc/pam.conf", or inserting a well-known authentication bypass rule such as "pam_succeed_if.so uid >= 0".
     Adversaries tamper with the PAM stack to accept any password, to load a malicious PAM module or to capture credentials in clear text.
 references:
     - https://x-c3ll.github.io/posts/PAM-backdoor-DNS/
@@ -33,8 +33,15 @@ detection:
             - ' --in-place'
     selection_tee:
         Image|endswith: '/tee'
+    selection_redirect:
+        # Shell redirection, visible in the command line of "sh -c" or "bash -c" one-liners
+        CommandLine|contains:
+            - '> /etc/pam.conf'
+            - '> /etc/pam.d/'
+            - '>/etc/pam.conf'
+            - '>/etc/pam.d/'
     selection_bypass_rule:
-        CommandLine|contains: 'pam_succeed_if.so uid >= 0'
+        CommandLine|re: 'pam_succeed_if\.so\s+uid\s+>=\s+0'
     filter_main_pam_tools:
         ParentImage:
             - '/usr/bin/authconfig'
@@ -43,7 +50,7 @@ detection:
             - '/usr/sbin/authconfig'
             - '/usr/sbin/authselect'
             - '/usr/sbin/pam-auth-update'
-    condition: ((selection_pam_path and (all of selection_sed_* or selection_tee)) or selection_bypass_rule) and not 1 of filter_main_*
+    condition: ((selection_pam_path and (all of selection_sed_* or selection_tee)) or selection_redirect or selection_bypass_rule) and not 1 of filter_main_*
 falsepositives:
     - Administrators or configuration management tools editing PAM configuration
     - Package installation scripts adjusting PAM configuration
