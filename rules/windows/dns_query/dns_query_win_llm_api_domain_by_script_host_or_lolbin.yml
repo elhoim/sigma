@@ -85,10 +85,12 @@ detection:
             - ':\Users\Public\'
             - ':\Windows\Temp\'
             - '\AppData\Local\Temp\'
+            - '\Desktop\'
+            - '\Documents\'
             - '\Downloads\'
     condition: 1 of selection_domain* and 1 of selection_img_*
 falsepositives:
     - Administrators or developers calling an LLM API from a PowerShell script
-    - Portable tools or installers run from the Downloads or Temp folders that embed an LLM client
+    - Portable tools or installers run from the Desktop, Documents, Downloads or Temp folders that embed an LLM client
 level: medium
 regression_tests_path: regression_data/rules/windows/dns_query/dns_query_win_llm_api_domain_by_script_host_or_lolbin/info.yml
