@@ -8,6 +8,7 @@ references:
     - https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_DeleteLogGroup.html
     - https://www.systemshardening.com/articles/observability/cloud-audit-log-tampering-detection/
     - https://aws-samples.github.io/threat-technique-catalog-for-aws/Techniques/T1562.008.html
+    - https://github.com/HackTricks-wiki/hacktricks-cloud/blob/2edc7006fbc665a6edf77adef0c36054bea4db93/src/pentesting-cloud/aws-security/aws-persistence/aws-cloudwatch-persistence/README.md
 author: elhoim
 date: 2026-10-15
 tags:

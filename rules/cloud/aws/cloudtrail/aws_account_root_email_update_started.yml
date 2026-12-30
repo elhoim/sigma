@@ -6,6 +6,7 @@ description: |
     Controlling the root email address allows an adversary to reset the root password and take over the account.
 references:
     - https://docs.aws.amazon.com/accounts/latest/reference/API_StartPrimaryEmailUpdate.html
+    - https://github.com/HackTricks-wiki/hacktricks-cloud/blob/2edc7006fbc665a6edf77adef0c36054bea4db93/src/pentesting-cloud/aws-security/aws-privilege-escalation/aws-account-management-privesc/README.md
 author: elhoim
 date: 2026-10-15
 tags:

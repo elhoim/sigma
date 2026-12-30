@@ -7,6 +7,7 @@ description: |
 references:
     - https://docs.aws.amazon.com/detective/latest/APIReference/API_DeleteGraph.html
     - https://docs.aws.amazon.com/detective/latest/adminguide/logging-using-cloudtrail.html
+    - https://github.com/HackTricks-wiki/hacktricks-cloud/blob/2edc7006fbc665a6edf77adef0c36054bea4db93/src/pentesting-cloud/aws-security/aws-post-exploitation/aws-detective-post-exploitation/README.md
 author: elhoim
 date: 2026-10-15
 tags:

@@ -8,6 +8,7 @@ references:
     - https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DisableRule.html
     - https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_DeleteRule.html
     - https://cloud.hacktricks.wiki/en/pentesting-cloud/aws-security/aws-persistence/aws-cloudwatch-persistence/index.html
+    - https://github.com/HackTricks-wiki/hacktricks-cloud/blob/2edc7006fbc665a6edf77adef0c36054bea4db93/src/pentesting-cloud/aws-security/aws-post-exploitation/aws-eventbridge-post-exploitation/README.md
 author: elhoim
 date: 2026-10-15
 tags:
