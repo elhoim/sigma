@@ -26,6 +26,11 @@ detection:
             - '.gs.thc.org'
             - '.gsocket.io'
             - '.qsocket.io'
+    filter_main_project_websites:
+        # Project websites, never used as relay hosts (gs-netcat uses "<letter>.gs.thc.org" or "<letter>.gsocket.io", qs-netcat "relay.qsocket.io")
+        QueryName:
+            - 'www.gsocket.io'
+            - 'www.qsocket.io'
     filter_optional_chrome:
         Image:
             - 'C:\Program Files\Google\Chrome\Application\chrome.exe'
