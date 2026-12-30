@@ -43,9 +43,9 @@ detection:
     selection_writer_sed_img:
         Image|endswith: '/sed'
     selection_writer_sed_cli:
-        CommandLine|contains:
-            - ' -i'
-            - ' --in-place'
+        # In-place editing, also when -i is combined with other short options (e.g. "sed -ri", "sed -Ei")
+        - CommandLine|re: ' -[A-Za-z]*i'
+        - CommandLine|contains: ' --in-place'
     selection_writer_dd_img:
         Image|endswith: '/dd'
     selection_writer_dd_cli:
