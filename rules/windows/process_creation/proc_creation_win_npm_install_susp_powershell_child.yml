@@ -1,8 +1,5 @@
 title: Suspicious PowerShell Download Or Encoded Command Spawned By Npm Package Install
 id: eb99d101-0648-4979-bbfa-bf75687f2e33
-related:
-    - id: afa71271-6a97-4e47-810f-83120fb1a4ce
-      type: similar
 status: experimental
 description: |
     Detects a PowerShell or cmd.exe child of a Node.js process running the npm or npx CLI whose command line contains a download cradle or an encoded command.
@@ -65,10 +62,8 @@ detection:
             - ' irm('
             - ' iwr '
             - ' iwr('
-            - 'curl '
-            - 'wget '
     condition: selection_parent and selection_child and 1 of selection_cli_*
 falsepositives:
-    - Packages whose install scripts download helper binaries or build tools with PowerShell, curl or wget (for example native module toolchains); review the package name in the parent command line and the destination URL
+    - Packages whose install scripts download helper binaries or build tools with PowerShell (for example native module toolchains); review the package name in the parent command line and the destination URL
 level: high
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_npm_install_susp_powershell_child/info.yml
