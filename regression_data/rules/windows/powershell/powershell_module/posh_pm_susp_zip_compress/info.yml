@@ -4,7 +4,7 @@ date: 2026-11-08
 author: elhoim
 rule_metadata:
     - id: daf7eb81-35fd-410d-9d7a-657837e602bb
-      title: Zip A Folder With PowerShell For Staging In Temp  - PowerShell Module
+      title: Zip A Folder With PowerShell For Staging In Temp - PowerShell Module
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
