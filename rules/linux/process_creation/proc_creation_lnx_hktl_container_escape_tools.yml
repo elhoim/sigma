@@ -3,7 +3,7 @@ id: bdac3544-7fd7-49db-9ed6-d732690c26f2
 status: experimental
 description: |
     Detects the execution of well-known container breakout and enumeration tools (DEEPCE, CDK, amicontained, Break Out The Box), as well as command-line HTTP clients sending data or exec/create requests directly to a container runtime socket (Docker, containerd or CRI-O).
-    Plain queries without an explicit request method or data flag, such as listing containers or reading the version, are not matched.
+    Plain queries without a data flag or a state-changing request method (DELETE, PATCH, POST or PUT), such as listing containers or reading the version, are not matched.
     Adversaries who have gained access to a container use these tools to enumerate capabilities, mounts and runtime sockets, and abuse a mounted runtime socket to start a privileged container and escape to the host.
 references:
     - https://github.com/stealthcopter/deepce
@@ -55,7 +55,7 @@ detection:
               - '/exec'
               - '/images/create'
               - '/start'
-        - CommandLine|re: '\s(-[a-zA-Z]*[dFTX]|--(data|form|json|request|upload-file))'
+        - CommandLine|re: '\s(-[a-zA-WYZ]*[dFT]|-[a-zA-Z]*X ?(DELETE|PATCH|POST|PUT)|--(data|form|json|upload-file)|--request (DELETE|PATCH|POST|PUT))'
     condition: 1 of selection_tools_* or selection_cdk_cli or all of selection_socket_*
 falsepositives:
     - Authorized container security assessments
