@@ -48,18 +48,11 @@ detection:
               - 'pwsh.dll'
               - 'Cmd.Exe'
     selection_shell_encoded:
-        CommandLine|contains|windash:
-            - ' -e '
-            - ' -ec '
-            - ' -en '
-            - ' -enc'
+        # Any abbreviation of -EncodedCommand followed by a Base64 blob, so cmd.exe switches such as 'xcopy /e' do not match
+        CommandLine|re|i: '\s[-/–—―]e(?:c|n(?:c(?:o(?:d(?:e(?:d(?:c(?:o(?:m(?:m(?:a(?:n(?:d)?)?)?)?)?)?)?)?)?)?)?)?)?\s+["'']?[a-z0-9+/]{20,}={0,2}(?:["''\s]|$)'
     selection_shell_hidden:
-        CommandLine|contains|windash:
-            - ' -w hidden'
-            - ' -w h '
-            - ' -win hidden'
-            - ' -windowstyle hidden'
-            - ' -windowstyle h '
+        # Any abbreviation of -WindowStyle followed by an abbreviation of Hidden or its numeric value 1
+        CommandLine|re|i: '\s[-/–—―]w(?:i(?:n(?:d(?:o(?:w(?:s(?:t(?:y(?:l(?:e)?)?)?)?)?)?)?)?)?)?\s+["'']?(?:h(?:i(?:d(?:d(?:e(?:n)?)?)?)?)?|1)["'']?(?:\s|$)'
     selection_shell_exec:
         CommandLine|contains:
             - 'iex '
