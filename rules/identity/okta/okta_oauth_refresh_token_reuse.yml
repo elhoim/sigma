@@ -8,6 +8,7 @@ references:
     - https://developer.okta.com/docs/reference/api/event-types/
     - https://developer.okta.com/docs/guides/refresh-tokens/main/#refresh-token-reuse-detection
     - https://nhimg.org/how-to-detect-use-of-a-stolen-oauth-refresh-token
+    - https://www.prophetsecurity.ai/blog/how-to-investigate-an-okta-security-alert
 author: elhoim
 date: 2026-10-15
 tags:
