@@ -15,8 +15,8 @@ date: 2025-03-19
 tags:
     - attack.execution
     - attack.stealth
-    - attack.t1204.002
     - attack.t1027.010
+    - attack.t1204.002
 logsource:
     category: process_creation
     product: windows

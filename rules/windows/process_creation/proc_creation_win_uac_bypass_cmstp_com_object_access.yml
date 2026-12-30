@@ -11,11 +11,11 @@ author: Nik Seetharaman, Christian Burkard (Nextron Systems)
 date: 2019-07-31
 modified: 2024-12-01
 tags:
+    - attack.g0069
     - attack.privilege-escalation
     - attack.stealth
-    - attack.t1548.002
     - attack.t1218.003
-    - attack.g0069
+    - attack.t1548.002
     - car.2019-04-001
 logsource:
     category: process_creation

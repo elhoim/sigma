@@ -13,8 +13,8 @@ date: 2023-04-11
 tags:
     - attack.execution
     - attack.stealth
-    - attack.t1127
     - attack.t1036.003
+    - attack.t1127
 logsource:
     category: process_creation
     product: windows

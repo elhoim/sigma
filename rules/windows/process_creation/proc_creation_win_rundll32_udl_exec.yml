@@ -9,12 +9,12 @@ references:
 author: '@kostastsale'
 date: 2024-08-16
 tags:
-    - attack.execution
     - attack.command-and-control
+    - attack.execution
     - attack.stealth
-    - attack.t1218.011
     - attack.t1071
     - attack.t1204.002
+    - attack.t1218.011
 logsource:
     category: process_creation
     product: windows

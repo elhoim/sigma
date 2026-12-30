@@ -8,10 +8,10 @@ references:
 author: Rory Duncan
 date: 2025-07-14
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
-    - attack.execution
     - attack.command-and-control
+    - attack.execution
+    - attack.persistence
+    - attack.privilege-escalation
     - attack.t1053.005
     - attack.t1572
 logsource:
