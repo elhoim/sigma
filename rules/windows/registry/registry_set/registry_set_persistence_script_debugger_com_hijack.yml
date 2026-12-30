@@ -7,6 +7,7 @@ description: |
     An attacker can point these classes to its own binary in order to get it loaded by the processes that host a script engine.
 references:
     - https://www.hexacorn.com/blog/2013/09/19/beyond-good-ol-run-key-part-4/
+    - https://scriptinguniverse.blogspot.com/2010/06/debug-vbscript-jscript-from-command.html
 author: elhoim
 date: 2026-11-12
 tags:
@@ -32,6 +33,12 @@ detection:
             - '%ProgramFiles(x86)%\'
             - 'C:\Program Files (x86)\'
             - 'C:\Program Files\'
+        # A bare server path only, so that a Program Files launcher with a command line (e.g. rundll32-like proxies) is not excluded
+        Details|endswith:
+            - '.dll'
+            - '.dll"'
+            - '.exe'
+            - '.exe"'
     filter_main_pdm:
         Details:
             - '"C:\Windows\System32\pdm.dll"'
@@ -43,5 +50,6 @@ detection:
     condition: selection and not 1 of filter_main_*
 falsepositives:
     - Development tools installed outside of the Program Files directories that register their own Process Debug Manager
+    - Debuggers that register a LocalServer32 command line with arguments, or the legacy Machine Debug Manager (mdm.exe) outside of the Program Files directories
 level: medium
 regression_tests_path: regression_data/rules/windows/registry/registry_set/registry_set_persistence_script_debugger_com_hijack/info.yml
