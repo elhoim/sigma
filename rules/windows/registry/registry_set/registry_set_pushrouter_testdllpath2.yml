@@ -11,8 +11,6 @@ author: elhoim
 date: 2026-11-12
 tags:
     - attack.execution
-    - attack.persistence
-    - attack.privilege-escalation
     - attack.stealth
     - attack.t1574
 logsource:
@@ -20,7 +18,7 @@ logsource:
     product: windows
 detection:
     selection:
-        TargetObject|contains: '\SOFTWARE\Microsoft\PushRouter\Test\'
+        TargetObject|contains: '\Microsoft\PushRouter\Test\' # Also covers the 32-bit view under WOW6432Node
     filter_main_empty:
         - Details: null
         - Details: ''
