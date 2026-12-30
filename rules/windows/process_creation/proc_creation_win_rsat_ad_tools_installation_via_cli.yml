@@ -27,7 +27,7 @@ logsource:
 detection:
     selection_capability:
         - CommandLine|contains:
-              - 'Rsat.ActiveDirectory.DS-LDS.Tools'
+              - 'Rsat.ActiveDirectory' # Rsat.ActiveDirectory.DS-LDS.Tools~~~~0.0.1.0 and the Rsat.ActiveDirectory* wildcard
               - 'RSAT-AD-PowerShell'
               - 'RSAT-AD-Tools'
               - 'RSAT-ADDS'
