@@ -34,9 +34,12 @@ detection:
     selection_relay_tunnel:
         CommandLine|contains:
             - '.trycloudflare.com&'
-            - '.ngrok.io&'
+            - '.ngrok.io&' # also the TCP addresses such as "1.tcp.eu.ngrok.io"
             - '.ngrok-free.app&'
+            - '.ngrok-free.dev&'
             - '.ngrok.app&'
+            - '.ngrok.dev&'
+            - '.ngrok.pizza&'
             - '.loca.lt&'
             - '.serveo.net&'
             - '.devtunnels.ms&'
