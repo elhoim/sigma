@@ -1,9 +1,9 @@
-title: Suspicious Process Hiding Via Bind Mount Over Proc PID Directory
+title: Suspicious Process Hiding Via Bind Or Tmpfs Mount Over Proc PID Directory
 id: 8ba8ed39-4418-4e0a-93d2-4c8af0cc8181
 status: experimental
 description: |
-    Detects a bind mount whose target is a numeric "/proc/<pid>" directory or one of its subdirectories (for example "/proc/<pid>/fd").
-    Mounting another directory (for example an empty folder or the "/proc" entry of a kernel thread) over "/proc/<pid>" hides the real process from tools such as "ps", "top" or "lsof", which read process information from procfs.
+    Detects a bind mount or a tmpfs mount whose target is a numeric "/proc/<pid>" directory or one of its subdirectories (for example "/proc/<pid>/fd").
+    Mounting another directory (for example an empty folder or the "/proc" entry of a kernel thread) or an empty tmpfs over "/proc/<pid>" hides the real process from tools such as "ps", "top" or "lsof", which read process information from procfs.
     This technique is used by Linux malware and rootkit-like tooling to conceal running processes.
 references:
     - https://righteousit.com/2024/07/24/hiding-linux-processes-with-bind-mounts/
@@ -28,6 +28,7 @@ detection:
             - ' -B '
             - ' -R '
             - 'bind'
+            - 'tmpfs'
     selection_target:
         CommandLine|re: '\s/proc/[0-9]+(/\S*)?$'
     condition: all of selection_*
