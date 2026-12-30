@@ -6,6 +6,7 @@ description: |
     A user marking a push or authentication request as fraud usually indicates that someone else knows the user's primary credentials and is attempting to log in, for example as part of an MFA fatigue attack.
 references:
     - https://duo.com/docs/adminapi#authentication-logs
+    - https://blog.talosintelligence.com/how-are-attackers-trying-to-bypass-mfa/
 author: elhoim
 date: 2026-10-15
 tags:
