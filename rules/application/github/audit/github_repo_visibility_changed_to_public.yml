@@ -1,4 +1,4 @@
-title: Suspicious GitHub Repository Visibility Change To Public
+title: Potential GitHub Repository Visibility Change To Public
 id: 81ec1ed2-02af-4070-8faf-c06c1d7e2fcd
 status: experimental
 description: |
@@ -30,4 +30,4 @@ detection:
     condition: selection
 falsepositives:
     - Intentional open-sourcing of a repository by an authorized administrator.
-level: high
+level: medium
