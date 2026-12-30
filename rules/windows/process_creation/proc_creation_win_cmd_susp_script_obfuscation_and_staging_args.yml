@@ -6,6 +6,8 @@ description: |
     Each pattern alone is a small signal; together they cover the cmd.exe fragment of loaders that otherwise change their payload and infrastructure between campaigns.
 references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_windows_cmd_shell_susp_args.toml
+    - https://www.huntress.com/blog/microsoft-office-remote-code-execution-follina-msdt-bug
+    - https://dev.to/malisipi/hunting-coyote-a-full-analysis-of-the-0lionw0-autoit3-rat-13l4
 author: elhoim
 date: 2026-11-10
 tags:
@@ -34,7 +36,7 @@ detection:
             - '&explorer /root'
             - '/?cMD<'
     selection_cli_html_entities:
-        CommandLine|contains: ';&#'
+        CommandLine|contains: '&#*;&#*;&#*;&#*;'
     selection_cli_zone_identifier:
         CommandLine|contains|all:
             - 'echo'
