@@ -4,7 +4,7 @@ date: 2026-11-13
 author: elhoim
 rule_metadata:
     - id: 0726df38-8eb4-41da-8b12-4171004d45d8
-      title: Potential Ligolo-ng Agent Connection To Default Proxy Port - Windows
+      title: HackTool - Potential Ligolo-ng Agent Connection To Default Proxy Port - Windows
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
