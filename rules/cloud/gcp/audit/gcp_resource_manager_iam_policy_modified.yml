@@ -20,8 +20,8 @@ logsource:
     service: gcp.audit
 detection:
     selection:
-        data.protoPayload.serviceName: 'cloudresourcemanager.googleapis.com'
-        data.protoPayload.methodName|endswith: 'SetIamPolicy'
+        gcp.audit.service_name: 'cloudresourcemanager.googleapis.com'
+        gcp.audit.method_name|endswith: 'SetIamPolicy'
     condition: selection
 falsepositives:
     - IAM policy changes performed by administrators or infrastructure-as-code pipelines

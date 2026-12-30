@@ -17,8 +17,8 @@ logsource:
     service: gcp.audit
 detection:
     selection:
-        data.protoPayload.serviceName: 'serviceusage.googleapis.com'
-        data.protoPayload.methodName|endswith: '.ServiceUsage.DisableService'
+        gcp.audit.service_name: 'serviceusage.googleapis.com'
+        gcp.audit.method_name|endswith: '.ServiceUsage.DisableService'
     keywords:
         - 'logging.googleapis.com'
     condition: selection and keywords
