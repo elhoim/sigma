@@ -38,7 +38,7 @@ detection:
     selection_name_line_to_shell:
         # Microsoft Feb 2026 ClickFix variant: nslookup host <server> | findstr "^Name:" | for /f ... do @echo %b" | cmd
         CommandLine|contains: 'Name:'
-        CommandLine|re: '\|\s*cmd'
+        CommandLine|re|i: '\|\s*cmd'
     condition: selection_img and selection_nslookup and selection_loop and (selection_record_type or selection_name_line_to_shell)
 falsepositives:
     - Administrative batch scripts that read configuration values published in DNS TXT records
