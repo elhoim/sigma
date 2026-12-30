@@ -4,7 +4,7 @@ date: 2026-11-13
 author: elhoim
 rule_metadata:
     - id: 19437dc1-6fcf-4889-84f9-78d429c5d98b
-      title: Potential HTTP Tunnel Webshell File Creation - ReGeorg, Neo-reGeorg, Suo5 - Linux
+      title: Potential ReGeorg Or Suo5 HTTP Tunnel Webshell File Creation - Linux
 regression_tests_info:
     - name: Positive Detection Test
       type: json
