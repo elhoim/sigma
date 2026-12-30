@@ -6,7 +6,8 @@ description: |
     Adversaries use text storage sites such as Pastebin to exfiltrate collected data or credentials over HTTPS to a reputable domain that is often allowed through egress filtering.
 references:
     - https://pastebin.com/doc_api
-    - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1567.003/T1567.003.md
+    - https://github.com/samratashok/nishang/blob/d87229d2112456470ad30a50edbf312463f2b09a/Utility/Do-Exfiltration.ps1#L130
+    - https://github.com/giMini/PowerMemory/blob/9c1ddb686b8576ffd401f4defbec005dd25abf32/RWMC/White-Rabbit.ps1#L386
 author: elhoim
 date: 2026-10-01
 tags:
