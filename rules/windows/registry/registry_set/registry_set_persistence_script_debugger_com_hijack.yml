@@ -7,7 +7,6 @@ description: |
     An attacker can point these classes to its own binary in order to get it loaded by the processes that host a script engine.
 references:
     - https://www.hexacorn.com/blog/2013/09/19/beyond-good-ol-run-key-part-4/
-    - https://scriptinguniverse.blogspot.com/2010/06/debug-vbscript-jscript-from-command.html
 author: elhoim
 date: 2026-11-12
 tags:
