@@ -1,4 +1,4 @@
-title: Potential Print Spooler Exploitation - SPL File Created By Uncommon Process
+title: Print Spooler SPL File Created By Uncommon Process
 id: 2efaa747-3c04-43e8-9746-feafbb41752a
 status: experimental
 description: |
@@ -57,5 +57,5 @@ detection:
 falsepositives:
     - Portable or user-profile installed applications, including per-user installed browsers, that print directly; add them to the filters by full path
     - Processes running as SYSTEM other than the Print Spooler that write spool files
-level: medium
+level: low
 regression_tests_path: regression_data/rules/windows/file/file_event/file_event_win_print_spooler_spl_file_by_uncommon_process/info.yml

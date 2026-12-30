@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: 2efaa747-3c04-43e8-9746-feafbb41752a
-      title: Potential Print Spooler Exploitation - SPL File Created By Uncommon Process
+      title: Print Spooler SPL File Created By Uncommon Process
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
