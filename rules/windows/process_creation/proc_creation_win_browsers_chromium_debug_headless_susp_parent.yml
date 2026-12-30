@@ -26,7 +26,6 @@ tags:
     - attack.credential-access
     - attack.t1185
     - attack.t1539
-    - attack.t1555.003
 logsource:
     category: process_creation
     product: windows
@@ -39,9 +38,10 @@ detection:
             - '\opera.exe'
             - '\vivaldi.exe'
     selection_flags:
-        CommandLine|contains:
-            - '--headless'
-            - '--remote-debugging-' # Covers: --remote-debugging-address, --remote-debugging-port, --remote-debugging-pipe...etc
+        # Chromium on Windows accepts "--", "-" and "/" as switch prefixes; "-headless" also matches "--headless"
+        CommandLine|contains|windash:
+            - '-headless'
+            - '-remote-debugging-' # Covers: --remote-debugging-address, --remote-debugging-port, --remote-debugging-pipe...etc
     selection_context_parent_image:
         ParentImage|endswith:
             - '\cmd.exe'
@@ -64,11 +64,11 @@ detection:
             - '\AppData\Roaming\'
             - '\Downloads\'
             - '\Windows\Temp\'
-    selection_context_offscreen:
-        CommandLine|contains|all:
-            - '--remote-debugging-port='
-            - '--window-position=-'
-    condition: selection_img and selection_flags and 1 of selection_context_*
+    selection_offscreen_port:
+        CommandLine|contains|windash: '-remote-debugging-port='
+    selection_offscreen_position:
+        CommandLine|contains|windash: '-window-position=-'
+    condition: selection_img and selection_flags and (1 of selection_context_* or all of selection_offscreen_*)
 falsepositives:
     - Batch or PowerShell wrapper scripts that drive a headless browser for automated testing, PDF rendering or web scraping. Add filters for the known automation hosts.
     - Developers launching a browser with remote debugging from a terminal. Expected on development machines only.
