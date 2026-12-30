@@ -12,7 +12,8 @@ author: elhoim
 date: 2026-11-12
 tags:
     - attack.persistence
-    - attack.t1137
+    - attack.privilege-escalation
+    - attack.t1546
 logsource:
     category: registry_set
     product: windows
@@ -22,25 +23,25 @@ detection:
         TargetObject|endswith:
             - '\DLLPath'
             - '\DLLPathEx'
+    selection_traversal:
+        # A path such as C:\Program Files\..\Users\<user>\x.dll would otherwise pass the location filters
+        Details|contains: '\..\'
     filter_main_protected_locations:
         Details|startswith:
             - '"C:\Program Files (x86)\'
             - '"C:\Program Files\'
-            - '"C:\Windows\System32\'
-            - '"C:\Windows\SysWOW64\'
             - '%CommonProgramFiles%\'
             - '%CommonProgramFiles(x86)%\'
             - '%ProgramFiles%\'
             - '%ProgramFiles(x86)%\'
-            - '%SystemRoot%\System32\'
-            - '%SystemRoot%\SysWOW64\'
             - 'C:\Program Files (x86)\'
             - 'C:\Program Files\'
-            - 'C:\Windows\System32\'
-            - 'C:\Windows\SysWOW64\'
+    filter_main_system_folder:
+        # Only a DLL directly in System32 or SysWOW64: some of their subfolders (e.g. Tasks, spool\drivers\color) are writable by standard users
+        Details|re|i: '^"?(?:C:\\Windows|%SystemRoot%)\\(?:System32|SysWOW64)\\[^\\"]+\.dll"?$'
     filter_main_bare_system_name:
         Details: 'mapi32.dll'
-    condition: selection and not 1 of filter_main_*
+    condition: selection and (selection_traversal or not 1 of filter_main_*)
 falsepositives:
     - Mail clients installed per user or on a non-system drive, such as a per-user Thunderbird installation
 level: low
