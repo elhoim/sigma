@@ -62,8 +62,10 @@ detection:
             - ' -d'
             - ' --decrypt'
     filter_main_openssl_decrypt:
-        Image|endswith: '/openssl'
-        CommandLine|contains: ' -d '
+        - Image|endswith: '/openssl'
+          CommandLine|contains: ' -d '
+        - Image|endswith: '/openssl'
+          CommandLine|endswith: ' -d'
     condition: (all of selection_gpg_* or all of selection_ccrypt_* or (selection_openssl_img and (all of selection_openssl_pkey_* or all of selection_openssl_enc_*))) and not 1 of filter_main_*
 falsepositives:
     - Backup software or scripts encrypting archives with a passphrase (e.g. duplicity)
