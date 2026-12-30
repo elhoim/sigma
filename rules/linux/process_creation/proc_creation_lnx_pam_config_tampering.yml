@@ -34,12 +34,8 @@ detection:
     selection_tee:
         Image|endswith: '/tee'
     selection_redirect:
-        # Shell redirection, visible in the command line of "sh -c" or "bash -c" one-liners
-        CommandLine|contains:
-            - '> /etc/pam.conf'
-            - '> /etc/pam.d/'
-            - '>/etc/pam.conf'
-            - '>/etc/pam.d/'
+        # Shell redirection, visible in the command line of "sh -c" or "bash -c" one-liners, with or without spaces or quotes before the path
+        CommandLine|re: '>\s*[''"]?/etc/pam\.(conf|d/)'
     selection_bypass_rule:
         CommandLine|re: 'pam_succeed_if\.so\s+uid\s+>=\s+0'
     filter_main_pam_tools:
