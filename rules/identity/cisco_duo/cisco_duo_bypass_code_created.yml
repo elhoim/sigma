@@ -9,7 +9,6 @@ description: |
     Bypass codes allow a user to complete Duo two-factor authentication without their enrolled device. An attacker with access to the Duo Admin Panel or Admin API could create bypass codes for a compromised account in order to circumvent MFA.
 references:
     - https://duo.com/docs/adminapi#administrator-logs
-    - https://help.duo.com/s/article/6327?language=en_US
     - https://duo.com/docs/administration-users
 author: elhoim
 date: 2026-10-15
