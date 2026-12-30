@@ -13,7 +13,7 @@ references:
     - https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-s3-info.html
 author: Austin Songer @austinsonger
 date: 2021-07-24
-modified: 2026-11-05
+modified: 2026-12-30
 tags:
     - attack.exfiltration
     - attack.t1537
@@ -29,6 +29,7 @@ detection:
             - PutBucketEncryption
             - DeleteBucketEncryption
             - PutBucketLifecycle
+            - DeleteBucketLifecycle
             - PutBucketReplication
             - DeleteBucketReplication
             - RestoreObject # Data event, requires S3 data event logging
