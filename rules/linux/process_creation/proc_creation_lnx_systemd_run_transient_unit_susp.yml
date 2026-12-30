@@ -6,6 +6,7 @@ description: |
     Transient units are not written to the regular unit directories and therefore evade file-based persistence monitoring.
     Adversaries abuse "systemd-run" to execute commands as a systemd service or to schedule recurring execution without touching crontab or unit files on disk.
 references:
+    - https://righteousit.com/2024/05/05/systemd-timers/
     - https://www.freedesktop.org/software/systemd/man/latest/systemd-run.html
     - https://gtfobins.org/gtfobins/systemd-run/
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1053.006/T1053.006.md
