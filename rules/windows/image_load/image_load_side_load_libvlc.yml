@@ -7,7 +7,6 @@ references:
     - https://hijacklibs.net/entries/3rd_party/vlc/libvlc.html
 author: X__Junior
 date: 2023-04-17
-modified: 2026-11-15
 tags:
     - attack.execution
     - attack.stealth

@@ -8,7 +8,7 @@ references:
     - https://research.nccgroup.com/2018/05/18/emissary-panda-a-potential-new-malicious-tool/
 author: Florian Roth (Nextron Systems)
 date: 2018-09-03
-modified: 2026-11-15
+modified: 2023-03-09
 tags:
     - attack.execution
     - attack.stealth

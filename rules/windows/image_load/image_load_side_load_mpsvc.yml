@@ -6,7 +6,6 @@ references:
     - https://hijacklibs.net/entries/microsoft/built-in/mpsvc.html
 author: Nasreddine Bencherchali (Nextron Systems), Wietze Beukema
 date: 2024-07-11
-modified: 2026-11-15
 tags:
     - attack.execution
     - attack.stealth

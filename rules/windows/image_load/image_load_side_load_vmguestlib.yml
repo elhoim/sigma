@@ -6,7 +6,6 @@ references:
     - https://decoded.avast.io/martinchlumecky/png-steganography/
 author: Nasreddine Bencherchali (Nextron Systems)
 date: 2022-12-01
-modified: 2026-11-15
 tags:
     - attack.execution
     - attack.stealth

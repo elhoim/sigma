@@ -7,7 +7,6 @@ references:
     - https://www.qurium.org/alerts/targeted-malware-against-crph/
 author: X__Junior (Nextron Systems)
 date: 2023-06-01
-modified: 2026-11-15
 tags:
     - attack.execution
     - attack.stealth
