@@ -1,4 +1,4 @@
-title: Suspicious Explorer Open New Window Handler Modification
+title: Potential Explorer Open New Window Handler Modification
 id: b9bd606f-92e6-4cdb-aa07-de643e09eea1
 status: experimental
 description: |
@@ -27,5 +27,5 @@ detection:
     condition: selection and not 1 of filter_main_*
 falsepositives:
     - Third-party file managers that set themselves as the default file manager for the Win+E shortcut through this per-user key, such as Files or Sigma File Manager
-level: high
+level: medium
 regression_tests_path: regression_data/rules/windows/registry/registry_set/registry_set_persistence_explorer_opennewwindow_handler/info.yml

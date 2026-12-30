@@ -4,7 +4,7 @@ date: 2026-11-12
 author: elhoim
 rule_metadata:
     - id: b9bd606f-92e6-4cdb-aa07-de643e09eea1
-      title: Suspicious Explorer Open New Window Handler Modification
+      title: Potential Explorer Open New Window Handler Modification
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
