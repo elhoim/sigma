@@ -6,6 +6,7 @@ description: |
     This may indicate an attacker attempting to perform account management operations such as authenticator enrollment or recovery on behalf of another user.
 references:
     - https://developer.okta.com/docs/reference/api/event-types/
+    - https://developer.okta.com/docs/guides/idv-integration/main/
 author: elhoim
 date: 2026-10-15
 tags:
