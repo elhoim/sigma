@@ -5,6 +5,8 @@ description: |
     Detects a Unix shell executing a script file that has an image, document or media extension, such as "sh /tmp/image.png".
     Adversaries disguise shell scripts as harmless file types to evade casual inspection and file type based controls.
 references:
+    - https://www.f5.com/labs/articles/new-jenkins-campaign-hides-malware--kills-competing-crypto-miner
+    - https://blog.talosintelligence.com/cryptomining-campaigns-2018/
     - https://github.com/redcanaryco/atomic-red-team/blob/388942adbd9641f4dfdcf079d7efe9a75ec0ac43/atomics/T1036.008/T1036.008.md
 author: elhoim
 date: 2026-10-01
@@ -42,7 +44,8 @@ detection:
             - '.xls'
             - '.xlsx'
     filter_main_inline_command:
-        CommandLine|contains: ' -c '
+        # Inline command strings, including combined flags such as "bash -lc" or "sh -ec"
+        CommandLine|re: '\s-[A-Za-z]*c[A-Za-z]*\s'
     condition: all of selection_* and not 1 of filter_main_*
 falsepositives:
     - Unlikely
