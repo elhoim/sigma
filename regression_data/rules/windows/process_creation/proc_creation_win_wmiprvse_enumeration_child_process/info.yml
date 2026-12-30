@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: 451dfeee-1f44-4d9c-8f76-27fa712b21c7
-      title: Potential Remote Discovery Via WMI - Enumeration Utility Spawned By WmiPrvSE
+      title: Enumeration Utility Spawned By WmiPrvSE
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
