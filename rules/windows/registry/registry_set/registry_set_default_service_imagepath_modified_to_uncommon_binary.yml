@@ -133,6 +133,18 @@ detection:
             - '\wbadmin.exe'
             - '\wmic.exe'
             - '\wscript.exe'
+    selection_writable_system32_folder:
+        # User-writable subfolders of System32 pass the System32 prefix filter
+        Details|contains:
+            - '\System32\com\dmp\'
+            - '\System32\FxsTmp\'
+            - '\System32\Microsoft\Crypto\RSA\MachineKeys\'
+            - '\System32\spool\drivers\color\'
+            - '\System32\spool\PRINTERS\'
+            - '\System32\spool\SERVERS\'
+            - '\System32\Tasks\'
+            - '\System32\Tasks_Migrated\'
+            - '\System32\tracing\'
     filter_main_system32_binary:
         Details|startswith:
             - '"C:\Windows\System32\'
@@ -146,9 +158,25 @@ detection:
             - '"%%windir%%\System32\'
             - '%%systemroot%%\System32\'
             - '%%windir%%\System32\'
-    condition: selection_service and (selection_lolbin_value or not filter_main_system32_binary)
+    filter_main_adws:
+        # Default value registered by domain controller promotion
+        TargetObject|endswith: '\Services\ADWS\ImagePath'
+        Details|startswith:
+            - '"C:\Windows\ADWS\'
+            - '"%systemroot%\ADWS\'
+            - '"%windir%\ADWS\'
+            - 'C:\Windows\ADWS\'
+            - '%systemroot%\ADWS\'
+            - '%windir%\ADWS\'
+            - '"%%systemroot%%\ADWS\'
+            - '"%%windir%%\ADWS\'
+            - '%%systemroot%%\ADWS\'
+            - '%%windir%%\ADWS\'
+        Details|endswith:
+            - '\ADWS\Microsoft.ActiveDirectory.WebServices.exe'
+            - '\ADWS\Microsoft.ActiveDirectory.WebServices.exe"'
+    condition: selection_service and (selection_lolbin_value or selection_writable_system32_folder or not filter_main_system32_binary) and not filter_main_adws
 falsepositives:
     - Virtualisation and management agents that relocate a listed service binary outside System32 during installation (for example VMware or Hyper-V integration components under Program Files)
-    - Promotion of a domain controller, which registers the Active Directory Web Services (ADWS) service with its binary under the Windows\ADWS folder
 level: medium
 regression_tests_path: regression_data/rules/windows/registry/registry_set/registry_set_default_service_imagepath_modified_to_uncommon_binary/info.yml
