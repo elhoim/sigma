@@ -24,8 +24,10 @@ logsource:
     product: windows
     category: process_creation
 detection:
-    selection:
-        Image|endswith: '\klist.exe'
+    selection_img:
+        - Image|endswith: '\klist.exe'
+        - OriginalFileName: 'klist.exe'
+    selection_parent:
         ParentImage|endswith:
             - '\cmd.exe'
             - '\powershell.exe'
@@ -33,7 +35,7 @@ detection:
             - '\wscript.exe'
             - '\cscript.exe'
             - '\mshta.exe'
-    condition: selection
+    condition: all of selection_*
 falsepositives:
     - Administrators troubleshooting Kerberos authentication (klist, klist purge) from an interactive shell
 level: low
