@@ -15,6 +15,7 @@ references:
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/defense_evasion_timestomp_sysmon.toml
     - https://www.inversecos.com/2022/04/defence-evasion-technique-timestomping.html
     - https://www.ired.team/offensive-security/defense-evasion/t1099-timestomping
+    - https://www.welivesecurity.com/en/eset-research/moustachedbouncer-espionage-against-foreign-diplomats-in-belarus/
 author: elhoim
 date: 2026-11-09
 tags:
@@ -59,19 +60,17 @@ detection:
             - 'C:\Windows\System32\DFSRs.exe'
             - 'C:\Windows\System32\Dism.exe'
             - 'C:\Windows\System32\msiexec.exe'
-            - 'C:\Windows\System32\Robocopy.exe'
             - 'C:\Windows\System32\SearchIndexer.exe'
             - 'C:\Windows\System32\svchost.exe'
             - 'C:\Windows\System32\wbengine.exe'
             - 'C:\Windows\System32\wuauclt.exe'
             - 'C:\Windows\SysWOW64\msiexec.exe'
-            - 'C:\Windows\SysWOW64\Robocopy.exe'
     filter_main_spooler:
         Image: 'C:\Windows\System32\spoolsv.exe'
         TargetFilename|startswith: 'C:\Windows\System32\spool\'
     condition: all of selection_* and not 1 of filter_main_*
 falsepositives:
     - Software and management agents running as SYSTEM that restore original timestamps when copying executables into ProgramData; add optional filters by full image path
-    - Archive extraction tools, synchronisation clients and deployment scripts that restore original timestamps when copying executables into ProgramData or Users\Public
+    - Archive extraction tools, synchronisation clients and deployment scripts (including Robocopy, which preserves the source timestamps) that restore original timestamps when copying executables into ProgramData or Users\Public
 level: medium
 regression_tests_path: regression_data/rules/windows/file/file_change/file_change_win_executable_timestomp_in_sensitive_folder/info.yml
