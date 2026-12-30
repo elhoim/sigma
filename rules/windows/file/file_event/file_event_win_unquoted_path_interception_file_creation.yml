@@ -25,8 +25,6 @@ logsource:
 detection:
     selection_root:
         TargetFilename|endswith:
-            - ':\Program Files (x86).dll'
-            - ':\Program Files (x86).exe'
             - ':\Program Files.dll'
             - ':\Program Files.exe'
             - ':\Program.com'
