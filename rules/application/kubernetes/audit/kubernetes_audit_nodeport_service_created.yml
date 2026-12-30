@@ -1,8 +1,8 @@
-title: Kubernetes Service With NodePort Created
+title: Kubernetes Service Created Or Changed To NodePort Type
 id: 857de5b5-5f4e-42f8-abbc-dbc3d03f6901
 status: experimental
 description: |
-    Detects the creation of a Kubernetes service of type "NodePort".
+    Detects the creation of a Kubernetes service of type "NodePort", or the update of an existing service to that type.
     A NodePort service exposes a workload on a static port of every node in the cluster, bypassing ingress controllers and load balancers, which an attacker can abuse to expose a backdoor or a vulnerable workload to the network.
 references:
     - https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport
@@ -21,10 +21,14 @@ logsource:
     service: audit
 detection:
     selection:
-        verb: 'create'
+        verb:
+            - 'create'
+            - 'patch'
+            - 'update'
         objectRef.resource: 'services'
         requestObject.spec.type: 'NodePort'
     condition: selection
 falsepositives:
     - Legitimate services exposed via NodePort by cluster administrators, for example in bare-metal clusters without a load balancer.
+    - Updates or patches of a service that already is of type NodePort, as the full object is sent on update.
 level: low

@@ -26,7 +26,10 @@ detection:
         verb: 'create'
         objectRef.resource: 'pods'
         requestObject.spec.hostNetwork: true
-    condition: selection
+    filter_optional_kube_system:
+        # Pods created in kube-system are covered by a80d927d-ac6e-443f-a867-e8d6e3897318
+        objectRef.namespace: 'kube-system'
+    condition: selection and not 1 of filter_optional_*
 falsepositives:
-    - System components such as CNI plugins, kube-proxy and node monitoring agents, which are usually deployed as DaemonSets within the kube-system namespace.
+    - System components such as CNI plugins, kube-proxy and node monitoring agents deployed as DaemonSets outside of the kube-system namespace.
 level: medium
