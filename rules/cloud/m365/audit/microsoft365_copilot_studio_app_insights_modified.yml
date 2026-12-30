@@ -5,7 +5,7 @@ description: |
     Detects changes to the Application Insights logging configuration of a Microsoft Copilot Studio agent.
     Adversaries may disable or redirect the telemetry of an agent to hide its malicious use or to exfiltrate conversation data to an Application Insights resource they control.
 references:
-    - https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-logging-copilot-studio
+    - https://web.archive.org/web/20261012203636/https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-logging-copilot-studio
     - https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-bot-framework-composer-capture-telemetry
     - https://securitylabs.datadoghq.com/articles/copilot-studio-logging-gaps/
 author: elhoim
