@@ -48,9 +48,13 @@ detection:
         Image: 'C:\Windows\System32\poqexec.exe'
         TargetObject|contains: '{F8FD03A6-DDD9-4C1B-84EE-58159476A0D7}'
     filter_main_msiexec:
+        # Windows Installer service writes; scoped to SYSTEM as in the Elastic rule (user.id S-1-5-18)
         Image:
             - 'C:\Windows\System32\msiexec.exe'
             - 'C:\Windows\SysWOW64\msiexec.exe'
+        User|contains: # covers many language settings
+            - 'AUTHORI'
+            - 'AUTORI'
     filter_optional_teamviewer:
         Image:
             - 'C:\Program Files\TeamViewer\TeamViewer.exe'
