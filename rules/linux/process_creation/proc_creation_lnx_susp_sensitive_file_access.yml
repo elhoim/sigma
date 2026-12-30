@@ -9,7 +9,7 @@ references:
     - https://learn.microsoft.com/en-us/azure/defender-for-cloud/file-integrity-monitoring-overview#which-files-should-i-monitor
 author: '@d4ns4n_ (Wuerth-Phoenix)'
 date: 2023-05-30
-modified: 2026-12-17
+modified: 2026-12-30
 tags:
     - attack.impact
     - attack.t1565.001
@@ -33,6 +33,7 @@ detection:
             - '/emacs'
             - '/nano'
             - '/sed'
+            - '/tee'
             - '/vi'
             - '/vim'
             - '/vim.basic'
