@@ -19,8 +19,6 @@ date: 2026-11-10
 tags:
     - attack.defense-impairment
     - attack.execution
-    - attack.persistence
-    - attack.privilege-escalation
     - attack.stealth
     - attack.t1574.001
     - attack.t1685
