@@ -61,10 +61,10 @@ detection:
     filter_main_setup:
         CallerProcessName|re: '(?i)^C:\\\$WINDOWS\.~BT\\Sources\\[^\\]+\.exe$'
     filter_optional_backup_agents:
-        # Anchored full paths in non-world-writable locations only
+        # Anchored full paths in non-world-writable locations only, limited to the agent binaries that perform the lookup
         CallerProcessName|re:
-            - '(?i)^C:\\Windows\\VeeamVssSupport\\(?:[^\\]+\\)*[^\\]+\.exe$'
-            - '(?i)^C:\\WindowsAzure\\(?:[^\\]+\\)*[^\\]+\.exe$'
+            - '(?i)^C:\\Windows\\VeeamVssSupport\\VeeamGuestHelper\.exe$'
+            - '(?i)^C:\\WindowsAzure\\(?:[^\\]+\\)*WaAppAgent\.exe$'
     filter_optional_sql_writer:
         # SQL Server VSS Writer service
         CallerProcessName|re: '(?i)^C:\\Program Files\\Microsoft SQL Server\\[0-9]{2,3}\\Shared\\sqlwriter\.exe$'
