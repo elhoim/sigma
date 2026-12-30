@@ -2,7 +2,7 @@ title: PUA - OpenArk Or Windows Kernel Explorer Execution
 id: 856471fb-c5e3-475c-926c-5a9617241857
 status: experimental
 description: |
-    Detects the execution of the kernel research and anti-rootkit utilities OpenArk ("OpenArk64.exe"/"OpenArk32.exe") and Windows Kernel Explorer ("WKE64.exe"/"WKE32.exe", also distributed as "KernelExplorer.exe") by image name or PE metadata.
+    Detects the execution of the kernel research and anti-rootkit utilities OpenArk ("OpenArk64.exe"/"OpenArk32.exe") and Windows Kernel Explorer ("WKE64.exe"/"WKE32.exe", also distributed as "KernelExplorer.exe") by image name, and OpenArk also by PE metadata.
     Both tools load a kernel driver that lets the operator enumerate and remove kernel callbacks, unload drivers and kill protected processes.
     Ransomware affiliates such as The Gentlemen use them to blind or remove EDR and antivirus sensors before encryption; outside of malware analysis workstations they are not expected on managed endpoints.
 references:
@@ -27,12 +27,9 @@ detection:
               - '\WKE32.exe'
               - '\WKE64.exe'
               - '\WindowsKernelExplorer.exe'
-        - OriginalFileName:
-              - 'OpenArk'
-              - 'WKE64.exe'
-              - 'WKE32.exe'
+        # Windows Kernel Explorer binaries carry no version resource, so they can only be matched by image name
+        - OriginalFileName: 'OpenArk'
         - Product: 'OpenArk'
-        - Description: 'Windows Kernel Explorer'
     condition: selection
 falsepositives:
     - Malware analysts and kernel developers running these tools on dedicated research workstations
