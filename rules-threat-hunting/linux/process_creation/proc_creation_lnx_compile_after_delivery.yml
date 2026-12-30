@@ -1,4 +1,4 @@
-title: Compilation Into Or Execution From Temporary Location Of Freshly Built Binary
+title: Compilation In Temporary Directory Or Execution Of Default Compiler Output Binary
 id: 83b223c7-74b2-4f69-8176-778628a0ff7b
 status: experimental
 description: |
@@ -35,6 +35,9 @@ detection:
         - Image|re: '-linux-gnu-(gcc|g\+\+)-[0-9]+$'
     selection_compiler_cli:
         CommandLine|contains:
+            - ' -o/dev/shm/'
+            - ' -o/tmp/'
+            - ' -o/var/tmp/'
             - ' /dev/shm/'
             - ' /tmp/'
             - ' /var/tmp/'
