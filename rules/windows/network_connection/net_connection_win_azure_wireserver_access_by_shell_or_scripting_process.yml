@@ -34,7 +34,6 @@ detection:
             - '\bitsadmin.exe'
             - '\bun.exe'
             - '\certutil.exe'
-            - '\cmd.exe'
             - '\cscript.exe'
             - '\curl.exe'
             - '\deno.exe'
