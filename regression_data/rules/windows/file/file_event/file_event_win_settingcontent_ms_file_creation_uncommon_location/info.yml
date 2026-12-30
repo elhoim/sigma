@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: fbd6559a-7223-4637-8543-7de47abaf608
-      title: Potential Phishing Lure - SettingContent-ms File Created Outside Settings App Locations
+      title: Potential SettingContent-ms Phishing Lure Created Outside Settings App Locations
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
