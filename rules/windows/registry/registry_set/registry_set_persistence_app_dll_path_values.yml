@@ -3,7 +3,7 @@ id: 0490d4f3-f936-4a13-8f3b-5c8004ed9d25
 status: experimental
 description: |
     Detects the modification of registry values that name a library which an application loads without further checks, as documented in the Hexacorn "Beyond good ol' Run key" series.
-    Covered values: "WwlibtDll" and "PPCoreTDLL" of Microsoft Office (a non zero value makes Word load "wwlibt.dll" and PowerPoint load "ppcoret.dll" instead of the regular core library), "DllName" under "Microsoft\AirDrop" (read by "mso.dll") and under "Microsoft\SEMgr\Wallet" (loaded by the NFC and SE manager service), "ReleaseDll", "DebugDll" and "Enabled" of the Xerox CentreWare "XDebug" key, the "Dll\String" value of Cougar gaming device software when it is not "setting.dll", "GS_DLL" of Ghostscript when it points outside of "Program Files" and "GOGGAMEDLL" of GOG games when it points to a temporary, roaming or remote location.
+    Covered values: "WwlibtDll" and "PPCoreTDLL" of Microsoft Office (a non zero value makes Word load "wwlibt.dll" and PowerPoint load "ppcoret.dll" instead of the regular core library), "DllName" under "Microsoft\AirDrop" (read by "mso.dll") and under "Microsoft\SEMgr\Wallet" (loaded by the NFC and SE manager service), "ReleaseDll" and "DebugDll" of the Xerox CentreWare "XDebug" key and its "Enabled" value when set to 1, the "Dll\String" value of Cougar gaming device software when it is not "setting.dll", "GS_DLL" of Ghostscript when it points outside of "Program Files" and "GOGGAMEDLL" of GOG games when it points to a temporary, roaming or remote location.
     The Microsoft values do not exist on a default installation. Setting any of them lets an attacker run a proxy library each time the application starts.
 references:
     - https://www.hexacorn.com/blog/2018/12/21/beyond-good-ol-run-key-part-96/
@@ -39,8 +39,11 @@ detection:
             - '\SOFTWARE\Microsoft\AirDrop\DllName'
             - '\SOFTWARE\Microsoft\SEMgr\Wallet\DllName'
             - '\Xerox\CentreWare\Infrastructure\XDebug\DebugDll'
-            - '\Xerox\CentreWare\Infrastructure\XDebug\Enabled'
             - '\Xerox\CentreWare\Infrastructure\XDebug\ReleaseDll'
+    selection_xerox_enabled:
+        # XRTLLoadDebugger only loads the library when Enabled is a REG_DWORD equal to 1
+        TargetObject|endswith: '\Xerox\CentreWare\Infrastructure\XDebug\Enabled'
+        Details: 'DWORD (0x00000001)'
     selection_cougar_key:
         TargetObject|contains: '\SOFTWARE\Cougar\GamingDevice\'
         TargetObject|endswith: '\Dll\String'
@@ -66,7 +69,7 @@ detection:
               - ':\Windows\Temp\'
               - '\AppData\'
         - Details|startswith: '\\\\'
-    condition: (selection_office_key and not filter_main_office_disabled) or selection_any_writer or (selection_cougar_key and not filter_main_cougar_default) or (selection_ghostscript_key and not filter_main_ghostscript_program_files) or all of selection_gog_*
+    condition: (selection_office_key and not filter_main_office_disabled) or selection_any_writer or selection_xerox_enabled or (selection_cougar_key and not filter_main_cougar_default) or (selection_ghostscript_key and not filter_main_ghostscript_program_files) or all of selection_gog_*
 falsepositives:
     - Ghostscript installed on another drive or outside of "Program Files", for example by a portable PDF tool
     - Xerox CentreWare support staff who enable the XDebug library for troubleshooting
