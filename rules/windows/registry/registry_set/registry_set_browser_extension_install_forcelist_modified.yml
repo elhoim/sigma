@@ -31,12 +31,13 @@ detection:
             - '\Policies\Microsoft\Edge\ExtensionInstallForcelist\'
             - '\Policies\BraveSoftware\Brave\ExtensionInstallForcelist\'
             - '\Policies\Chromium\ExtensionInstallForcelist\'
+    filter_main_omadm_client:
+        Image: 'C:\Windows\System32\omadmclient.exe'
     filter_optional_mdm_agents:
         Image:
             - 'C:\Program Files (x86)\Microsoft Intune Management Extension\Microsoft.Management.Services.IntuneWindowsAgent.exe'
             - 'C:\Windows\CCM\CcmExec.exe'
-            - 'C:\Windows\System32\omadmclient.exe'
-    condition: selection and not 1 of filter_optional_*
+    condition: selection and not 1 of filter_main_* and not 1 of filter_optional_*
 falsepositives:
     - Group Policy processing (svchost.exe hosting the Group Policy client) applying a legitimate extension force-list policy; the registry event carries no service name, so these writes are not filtered. Review the extension IDs against the approved list
     - Browser management through third-party RMM or endpoint management agents that write the policy key directly; add the agent image to the filter
