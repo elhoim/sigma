@@ -4,7 +4,7 @@ date: 2026-11-12
 author: elhoim
 rule_metadata:
     - id: 6ea612b9-af21-4d7f-b07d-56e55b7c4c22
-      title: PUA - Self-Hosted Tunnel Tool Execution - GOST, Wstunnel, Bore, Shootback, FRP
+      title: PUA - Self-Hosted Tunnel Tool Execution
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
