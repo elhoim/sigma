@@ -1,4 +1,4 @@
-title: Suspicious WebDAV Or Tunnel Path In Script Interpreter Or LOLBin Command Line
+title: Potential WebDAV Or Tunnel Path In Script Interpreter Or LOLBin Command Line
 id: 847eb2fa-a6a8-4eeb-aa7f-fb61ae83598c
 related:
     - id: 1412aa78-a24c-4abd-83df-767dfb2c5bbe
@@ -58,15 +58,12 @@ detection:
               - 'pwsh.dll'
               - 'wscript.exe'
     selection_cli:
-        CommandLine|contains:
-            - 'trycloudflare.com'
-            - '@SSL\'
-            - '\webdav\'
-            - '\DavWWWRoot\'
-            - '@80\'
-            - '@443\'
-            - '@8080\'
-            - '@8443\'
+        - CommandLine|contains:
+              - 'trycloudflare.com'
+              - '@SSL\'
+              - '\webdav\'
+              - '\DavWWWRoot\'
+        - CommandLine|re: '@\d{1,5}\\' # WebDAV UNC path with a port suffix, e.g. \\host@8080\share
     # Replace the tenant wildcard with your own tenants, e.g. \\(?:contoso|contoso-my)\.sharepoint\.com@SSL
     filter_optional_sharepoint:
         Image|endswith:
@@ -78,5 +75,5 @@ detection:
 falsepositives:
     - Scripts that map or browse internal WebDAV shares (document management systems, Nextcloud/ownCloud, IIS WebDAV) by UNC path
     - Developers exposing local services through Cloudflare quick tunnels and testing them with curl
-level: high
+level: medium
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_susp_webdav_or_tunnel_path_in_lolbin_cmdline/info.yml

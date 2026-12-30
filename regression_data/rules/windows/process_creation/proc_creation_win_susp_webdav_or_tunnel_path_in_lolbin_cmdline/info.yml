@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: 847eb2fa-a6a8-4eeb-aa7f-fb61ae83598c
-      title: Suspicious WebDAV Or Tunnel Path In Script Interpreter Or LOLBin Command Line
+      title: Potential WebDAV Or Tunnel Path In Script Interpreter Or LOLBin Command Line
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
