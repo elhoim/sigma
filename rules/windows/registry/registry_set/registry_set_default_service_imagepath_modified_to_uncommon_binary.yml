@@ -144,7 +144,9 @@ detection:
             - '\System32\spool\SERVERS\'
             - '\System32\Tasks\'
             - '\System32\Tasks_Migrated\'
-            - '\System32\tracing\'
+    selection_path_traversal:
+        # A relative segment lets a value pass the System32 and ADWS prefix filters, e.g. "C:\Windows\System32\..\..\Users\Public\a.exe"
+        Details|contains: '\..\'
     filter_main_system32_binary:
         Details|startswith:
             - '"C:\Windows\System32\'
@@ -175,7 +177,7 @@ detection:
         Details|endswith:
             - '\ADWS\Microsoft.ActiveDirectory.WebServices.exe'
             - '\ADWS\Microsoft.ActiveDirectory.WebServices.exe"'
-    condition: selection_service and (selection_lolbin_value or selection_writable_system32_folder or not filter_main_system32_binary) and not filter_main_adws
+    condition: selection_service and (selection_path_traversal or ((selection_lolbin_value or selection_writable_system32_folder or not filter_main_system32_binary) and not filter_main_adws))
 falsepositives:
     - Virtualisation and management agents that relocate a listed service binary outside System32 during installation (for example VMware or Hyper-V integration components under Program Files)
 level: medium
