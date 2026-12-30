@@ -11,6 +11,7 @@ description: |
     They use the direct download form so that the file is written without the Drive preview page.
 references:
     - https://abnormal.ai/threat-intelligence/blog/google-drive-matanbuchus-malware
+    - https://asec.ahnlab.com/en/91825/
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/cross-platform/command_and_control_google_drive_malicious_file_download.toml
 author: elhoim
 date: 2026-11-10
@@ -25,7 +26,7 @@ detection:
     selection_url:
         CommandLine|contains:
             - 'drive.google.com/uc?'
-            - 'drive.google.com/u/0/uc?'
+            - 'drive.google.com/u/' # Account index forms such as /u/0/uc? or /u/1/uc?
             - 'drive.usercontent.google.com/download?'
     selection_export:
         CommandLine|contains: 'export=download'
