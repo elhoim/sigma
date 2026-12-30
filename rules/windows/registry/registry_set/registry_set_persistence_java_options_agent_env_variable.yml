@@ -2,7 +2,8 @@ title: Potential Persistence Via Java Agent In Java Options Environment Variable
 id: 82cbfac5-fc67-4981-8209-651f63702b1c
 status: experimental
 description: |
-    Detects the creation of a persistent Java options environment variable ("JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "IBM_JAVA_OPTIONS" or "OPENJ9_JAVA_OPTIONS") that loads a native or Java agent or changes the boot class path.
+    Detects the creation of a persistent Java options environment variable that loads a native or Java agent or changes the boot class path.
+    The variables covered are "JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS", "JDK_JAVA_OPTIONS", "IBM_JAVA_OPTIONS" and "OPENJ9_JAVA_OPTIONS".
     The Java virtual machine reads these variables at start-up, so that the agent named with "-agentpath", "-agentlib" or "-javaagent" is loaded into every Java process of the user or of the system.
     An attacker can use this in order to get a DLL or a JAR file executed each time a Java application starts.
 references:
