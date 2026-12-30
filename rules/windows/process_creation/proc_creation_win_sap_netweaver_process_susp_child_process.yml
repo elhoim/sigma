@@ -1,4 +1,4 @@
-title: Potential SAP NetWeaver Exploitation - Shell Or Script Interpreter Spawned By SAP Process
+title: Potential SAP NetWeaver Exploitation Via Shell Or Script Interpreter Child Process
 id: cc590153-2577-41ae-bb04-02f9203e9639
 related:
     - id: 5b304bcb-ac33-49d0-87af-fa1b3ca94333
@@ -12,6 +12,7 @@ references:
     - https://onapsis.com/blog/active-exploitation-of-sap-vulnerability-cve-2025-31324/
     - https://www.zscaler.com/resources/industry-reports/red-canary-2026-threat-detection-report.pdf
     - https://nvd.nist.gov/vuln/detail/CVE-2025-31324
+    - https://help.sap.com/doc/saphelp_nw74/7.4.16/en-us/b3/903925c34a45e28a2861b59c3c5623/content.htm
 author: elhoim
 date: 2026-11-09
 tags:
@@ -61,17 +62,9 @@ detection:
             - ' -enc '
             - ' -EncodedCommand '
             - 'FromBase64String'
-    filter_main_sap_control_scripts:
-        # sapstartsrv runs the instance start/stop profiles through cmd.exe
-        ParentImage|re: '^[A-Za-z]:\\usr\\sap\\.+\\sapstartsrv\.exe$'
-        Image: 'C:\Windows\System32\cmd.exe'
-        CommandLine|contains:
-            - '\usr\sap\'
-            - 'sapcpe'
-            - 'sapcontrol'
-    condition: selection_parent and 1 of selection_child_* and not 1 of filter_main_*
+    condition: selection_parent and 1 of selection_child_*
 falsepositives:
     - SAP Basis administrators running operating system commands through SAP transaction SM49/SM69 external commands, which spawn cmd.exe from the work process; tune with the commands in use
-    - Instance start and stop scripts of the SAP start service that are not matched by the default filter
+    - Instance start and stop scripts (for example sapcpe or sapcontrol calls) that the SAP start service runs through cmd.exe; tune with the paths of the local SAP installation
 level: medium
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_sap_netweaver_process_susp_child_process/info.yml

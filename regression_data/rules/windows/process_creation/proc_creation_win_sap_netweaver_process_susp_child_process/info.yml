@@ -4,7 +4,7 @@ date: 2026-11-10
 author: elhoim
 rule_metadata:
     - id: cc590153-2577-41ae-bb04-02f9203e9639
-      title: Potential SAP NetWeaver Exploitation - Shell Or Script Interpreter Spawned By SAP Process
+      title: Potential SAP NetWeaver Exploitation Via Shell Or Script Interpreter Child Process
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
