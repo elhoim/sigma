@@ -29,15 +29,16 @@ detection:
     selection_path:
         Image|endswith: '\MsMpEng.exe'
     filter_main_path_defender:
-        Image|contains:
-            - ':\Program Files (x86)\Microsoft Security Client\'
-            - ':\Program Files (x86)\Windows Defender\'
-            - ':\Program Files\Microsoft Security Client\'
-            - ':\Program Files\Windows Defender\'
-            - ':\ProgramData\Microsoft\Windows Defender\'
+        # Anchored on C: because a standard user can create these folders at the root of any other NTFS volume
+        Image|startswith:
+            - 'C:\Program Files (x86)\Microsoft Security Client\'
+            - 'C:\Program Files (x86)\Windows Defender\'
+            - 'C:\Program Files\Microsoft Security Client\'
+            - 'C:\Program Files\Windows Defender\'
+            - 'C:\ProgramData\Microsoft\Windows Defender\'
     condition: (selection_renamed and not filter_main_renamed_original_name) or (selection_path and not filter_main_path_defender)
 falsepositives:
-    - Microsoft Defender platform installed in a non-default location
+    - Microsoft Defender platform installed in a non-default location or on a system drive other than the C drive
     - Security researchers running an offline copy of the Microsoft Antimalware Service
 level: high
 regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_msmpeng_susp_execution/info.yml
