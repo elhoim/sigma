@@ -5,7 +5,7 @@ description: |
     Detects the creation of a file named after the encrypted payload that accompanies known ShadowPad sideloading sets.
     The names are "secur32.dll.dat" (host "consent.exe"), "log.dll.dat" (host "BDReinit.exe" of Bitdefender), "iviewers.dll.dat" (host "Oleview.exe") and "RasTls.dat" (host "RasTls.exe" of Symantec).
     In these sets a legitimate signed executable loads a malicious DLL from its own directory, which then decrypts and runs the payload stored in the ".dat" file next to it. The three files are dropped together in a writable folder.
-    The double extension ".dll.dat" names are not used by the legitimate products.
+    The double extension ".dll.dat" names are not used by the legitimate products, and "RasTls.dat" is excluded inside the Symantec installation folders.
 references:
     - https://www.hexacorn.com/blog/2023/02/25/beyond-good-ol-run-key-part-141/
     - https://www.sophos.com/en-us/research/shadowpad-malware-analysis
@@ -14,8 +14,6 @@ author: elhoim
 date: 2026-11-12
 tags:
     - attack.execution
-    - attack.persistence
-    - attack.privilege-escalation
     - attack.stealth
     - attack.t1574.001
 logsource:
@@ -28,7 +26,14 @@ detection:
             - '\log.dll.dat'
             - '\RasTls.dat'
             - '\secur32.dll.dat'
-    condition: selection
+    filter_main_symantec:
+        # "RasTls.dat" is not a double extension name: exclude the Symantec installation folders, as the image_load rule of the same pair does
+        TargetFilename|endswith: '\RasTls.dat'
+        TargetFilename|startswith:
+            - 'C:\Program Files (x86)\Symantec\'
+            - 'C:\Program Files\Symantec\'
+            - 'C:\ProgramData\Symantec\'
+    condition: selection and not 1 of filter_main_*
 falsepositives:
     - Unknown
 level: high
