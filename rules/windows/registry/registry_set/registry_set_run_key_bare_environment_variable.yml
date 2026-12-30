@@ -3,7 +3,7 @@ id: 92f29d19-9914-4b5c-a104-2d5d75375aea
 status: experimental
 description: |
     Detects a Run or RunOnce registry value whose data is only one or more environment variable references such as "%USERNAME%" or "%USERNAME%%PROCESSOR_LEVEL%", optionally followed by a file extension.
-    The entry starts a file that is literally named after the variable, for example "%USERNAME%.exe", while tools such as Sysinternals Autoruns and Process Explorer expand the variable first and then report a missing file or a signed system binary.
+    With a REG_SZ value, as in the reference, the entry starts a file that is literally named after the variable, for example "%USERNAME%.exe", while tools such as Sysinternals Autoruns and Process Explorer expand the variable first and then report a missing file or a signed system binary.
     No legitimate autostart entry is expected to use a bare variable without any directory part.
 references:
     - https://www.hexacorn.com/blog/2018/01/04/yet-another-way-to-hide-from-sysinternals-tools/
