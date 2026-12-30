@@ -5,7 +5,7 @@ description: |
     Detects PowerShell script block content that references webcam video capture objects and APIs.
     This covers the DirectShow/AForge "VideoCaptureDevice" and "NewFrameEventHandler" types.
     It also covers the "DirectX.Capture.Filters" and "VideoCompressors" classes of the DirectX.Capture library.
-    It also covers the Empire "Start-WebcamRecorder" function.
+    The Empire "Start-WebcamRecorder" module is covered through the "DirectX.Capture.Filters" class it instantiates; its function name is already matched by the rule "Malicious PowerShell Commandlets - ScriptBlock".
     It also covers the legacy Video for Windows "capCreateCaptureWindow" and "capGetDriverDescription" functions imported from "avicap32.dll".
     Adversaries record webcam video to surveil victims or collect footage for extortion; PowerShell post-exploitation frameworks ship ready-made modules for it.
 references:
@@ -28,7 +28,6 @@ detection:
         ScriptBlockText|contains:
             - 'DirectX.Capture.Filters'
             - 'NewFrameEventHandler'
-            - 'Start-WebcamRecorder'
             - 'VideoCaptureDevice'
             - 'VideoCompressors'
     selection_avicap:
