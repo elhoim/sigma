@@ -25,7 +25,8 @@ detection:
         cs-uri-query|contains:
             - '169.254.169.254'
             - '0xa9fea9fe' # Hex representation of 169.254.169.254
-            - '2852039166' # Decimal representation of 169.254.169.254
+            - '//2852039166' # Decimal representation of 169.254.169.254
+            - '%2F%2F2852039166'
             - 'fd00:ec2::254'
             - 'fd00%3Aec2%3A%3A254'
             - 'metadata.google.internal'
