@@ -16,7 +16,6 @@ references:
     - https://promptintel.novahunting.ai/molt
 author: Marco Pedrinazzi (@pedrinazziM) (InTheCyber)
 date: 2026-02-03
-modified: 2026-11-15
 tags:
     - attack.execution
     - attack.initial-access
