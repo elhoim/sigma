@@ -1,4 +1,4 @@
-title: Potential DLL Payload Execution - Command Shell Or PowerShell Spawned By Rundll32
+title: Potential DLL Payload Spawning Command Shell Or PowerShell Via RunDLL32
 id: d6d0c920-f25f-4127-9fda-6819f9d63741
 related:
     - id: caa06de8-fdef-4c91-826a-7f9e163eef4b

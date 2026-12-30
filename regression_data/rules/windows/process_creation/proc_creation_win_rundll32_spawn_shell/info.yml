@@ -4,7 +4,7 @@ date: 2026-11-11
 author: elhoim
 rule_metadata:
     - id: d6d0c920-f25f-4127-9fda-6819f9d63741
-      title: Potential DLL Payload Execution - Command Shell Or PowerShell Spawned By Rundll32
+      title: Potential DLL Payload Spawning Command Shell Or PowerShell Via RunDLL32
 regression_tests_info:
     - name: Positive Detection Test
       type: evtx
