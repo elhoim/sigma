@@ -1,8 +1,5 @@
 title: Suspicious Unsigned DLL Loaded By Svchost From Uncommon Location
 id: 25c89f2b-3aaf-4b3e-b1c0-50a7d40de861
-related:
-    - id: 5658ac17-2afb-43d4-87bb-7ada5c1eb22b
-      type: similar
 status: experimental
 description: |
     Detects the shared service host "svchost.exe" loading an unsigned DLL from a user-writable folder ("ProgramData", a user profile, "PerfLogs", "Windows\Tasks", "Intel", "AMD\Temp", the recycle bin) or from a static Windows subfolder that never hosts service libraries.
