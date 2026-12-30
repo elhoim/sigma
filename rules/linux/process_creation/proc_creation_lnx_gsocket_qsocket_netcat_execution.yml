@@ -30,18 +30,20 @@ detection:
             - '/qs-lite'
             - '/qs-netcat'
             - '/qs-proxy'
-    selection_cli:
-        CommandLine|contains|all:
-            - ' -s '
-            - ' -l'
-            - ' -i'
+    # Case-sensitive on purpose: "curl -s -L -I" and similar must not match
+    selection_cli_secret:
+        CommandLine|re: ' -s '
+    selection_cli_listen:
+        CommandLine|re: ' -l'
+    selection_cli_interactive:
+        CommandLine|re: ' -i'
     filter_main_common_tools:
         Image:
             - '/bin/grep'
             - '/bin/ls'
             - '/usr/bin/grep'
             - '/usr/bin/ls'
-    condition: 1 of selection_* and not 1 of filter_main_*
+    condition: (selection_img or all of selection_cli_*) and not 1 of filter_main_*
 falsepositives:
     - Authorised use of the Global Socket or QSocket toolkits by administrators
     - Other netcat-like tools using the same option letters (-s source address, -l listen, -i interval)
