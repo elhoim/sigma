@@ -82,6 +82,7 @@ detection:
         ParentImage|re:
             - '(?i)^[A-Za-z]:\\Program Files(?: \(x86\))?\\Logitech\\LogiOptions\\'
             - '(?i)^[A-Za-z]:\\Program Files(?: \(x86\))?\\LogiOptionsPlus\\'
+            - '(?i)^[A-Za-z]:\\ProgramData\\Logishrd\\LogiOptions(?:Plus)?\\Plugins\\VSTO\\[^\\]+\\VSTOInstaller\.exe$'
         CommandLine|contains: '.vsto'
     filter_optional_vsto_runtime:
         ParentImage|re: '(?i)^[A-Za-z]:\\Program Files(?: \(x86\))?\\Common Files\\microsoft shared\\VSTO\\'
