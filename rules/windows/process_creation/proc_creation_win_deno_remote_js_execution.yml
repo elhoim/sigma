@@ -12,6 +12,7 @@ description: |
     Modules of the official Deno standard library and examples are excluded only when the official URL is the module that Deno runs, so that appending an official URL to the command line does not suppress the alert.
 references:
     - https://taggart-tech.com/evildeno/
+    - https://www.malwarebytes.com/blog/threat-intel/2026/05/fake-software-on-github-and-sourceforge-distribute-deno-rat
     - https://reliaquest.com/threat-research/threat-report/casting-a-wider-net-clickfix-deno-and-leaknets-scaling-threat/
     - https://github.com/elastic/detection-rules/blob/f4ef34b1c996da53880053dd497ca546c1b0bbfa/rules/windows/execution_susp_javascript_via_deno.toml
     - https://docs.deno.com/runtime/fundamentals/modules/
@@ -35,10 +36,12 @@ detection:
             - 'https://'
     filter_main_official_modules:
         # The first argument after the binary, the optional sub-command and its flags is an official standard library or example module
-        CommandLine|re: '^(?:"[^"]+"|\S+)(?:\s+(?:bench|cache|compile|install|run|test))?(?:\s+-{1,2}\S+)*\s+"?https://(?:deno\.land/std[@/]|docs\.deno\.com/|examples\.deno\.land/|jsr\.io/@std/)'
+        # Flags carrying a path, URL or file name (e.g. "--preload=evil.ts", "--import-map=map.json") and URL paths with dot segments, backslashes or percent-encoding (e.g. "std/../x/") are not excluded
+        CommandLine|re: '^(?:"[^"]+"|\S+)(?:\s+(?:bench|cache|compile|install|run|test))?(?:\s+-{1,2}[^\s"%./:\\]+)*\s+"?https://(?:deno\.land/std[@/]|docs\.deno\.com/|examples\.deno\.land/|jsr\.io/@std/)(?:[^\s"%/\\]*[^\s"%./\\][^\s"%/\\]*/)*[^\s"%/\\]*(?:"|\s|$)'
     condition: selection_img and selection_cli and not 1 of filter_main_*
 falsepositives:
     - Developer workstations and CI runners running Deno scripts straight from a third-party URL (for example a raw GitHub file, a "deno.land/x" or a "jsr.io" package)
     - Build or deployment tooling that installs Deno scripts with "deno install" from a URL
     - Local scripts that receive a URL as an argument (for example "deno run main.ts --url http://localhost:8000")
+    - Official standard library modules started with a flag that carries a host, path or file value (for example "--allow-net=0.0.0.0:8000")
 level: medium
