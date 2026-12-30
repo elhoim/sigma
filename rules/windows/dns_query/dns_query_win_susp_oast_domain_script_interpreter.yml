@@ -5,7 +5,7 @@ related:
       type: similar
 status: experimental
 description: |
-    Detects a DNS query to a well-known out-of-band application security testing (OAST) callback domain (Interactsh, Burp Collaborator) issued by a script interpreter or package-manager runtime such as Node.js, Bun, Python, Ruby, Perl or PowerShell.
+    Detects a DNS query to a well-known out-of-band application security testing (OAST) callback domain (Interactsh, Burp Collaborator, ceye.io, dnslog.cn and similar DNS logging services) issued by a script interpreter or package-manager runtime such as Node.js, Bun, Python, Ruby, Perl or PowerShell.
     Malicious npm, PyPI and RubyGems packages use these free OAST services to exfiltrate host information and to confirm code execution in install scripts, so a lookup by the runtime that executes such packages is a strong indicator of a supply chain compromise.
     Unlike the generic network DNS rule, this rule relies on the process attribution provided by Sysmon on the endpoint.
 references:
@@ -43,7 +43,23 @@ detection:
     selection_domain:
         QueryName|endswith:
             - '.burpcollaborator.net' # PortSwigger Burp Collaborator
+            - '.ceye.io'
+            - '.ddns.1443.eu.org' # dig.pm
+            - '.ddns.bypass.eu.org' # dig.pm
+            - '.ddns.xn--gg8h.eu.org' # dig.pm
+            - '.digimg.store' # dnslog.ink
+            - '.dns.su18.org' # javaweb.org
+            - '.dnshook.site' # webhook.site
+            - '.dnslog.cn'
+            - '.dnslog.ink' # dnslog.ink
+            - '.gobygo.net' # gobies.org
+            - '.instances.httpworkbench.com' # httpworkbench.com
             - '.interact.sh' # ProjectDiscovery Interactsh
+            - '.log.dnslog.pp.ua' # dnslog.org
+            - '.log.dnslog.qzz.io' # dnslog.org
+            - '.log.dnslogs.dpdns.org' # dnslog.org
+            - '.log.javaweb.org' # javaweb.org
+            - '.log.nat.cloudns.ph' # dnslog.org
             - '.oast.fun' # ProjectDiscovery Interactsh
             - '.oast.live' # ProjectDiscovery Interactsh
             - '.oast.me' # ProjectDiscovery Interactsh
@@ -51,6 +67,9 @@ detection:
             - '.oast.pro' # ProjectDiscovery Interactsh
             - '.oast.site' # ProjectDiscovery Interactsh
             - '.oastify.com' # PortSwigger Burp Collaborator
+            - '.p8.lol' # javaweb.org
+            - '.requestbin.net'
+            - '.requestrepo.com'
     condition: all of selection_*
 falsepositives:
     - Authorized vulnerability assessments or bug bounty testing in which proof-of-concept scripts written in Python, Node.js or PowerShell call back to an OAST service
