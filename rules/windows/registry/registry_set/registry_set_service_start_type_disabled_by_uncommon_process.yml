@@ -34,6 +34,11 @@ detection:
             - 'DWORD (0x00000004)'
     filter_main_scm:
         Image: 'C:\Windows\System32\services.exe'
+    filter_optional_program_files:
+        # Installed applications (AVG, Avast and similar) set the start type of their own services directly
+        Image|startswith:
+            - 'C:\Program Files\'
+            - 'C:\Program Files (x86)\'
     filter_main_servicing:
         Image|startswith:
             - 'C:\Windows\WinSxS\'
@@ -76,6 +81,6 @@ detection:
 falsepositives:
     - Group Policy preference service changes written by svchost.exe under an account other than SYSTEM, and writes by WmiPrvSE.exe or wsmprovhost.exe (remote WMI or WinRM management), which are not excluded because an attacker can use the same channels
     - Hardening or debloating scripts that disable services through the registry; configuration management tools writing service start types directly
-    - Applications installed under Program Files (security, virtualization or driver tools) that set the start type of their own services directly. Program Files is not excluded as a whole because an administrator-level attacker can drop a writer there
+    - Applications installed under Program Files (security, virtualization or driver tools) set the start type of their own services directly; they are excluded by filter_optional_program_files, which also hides an attacker binary dropped there, so remove that filter in environments where it matters
 level: medium
 regression_tests_path: regression_data/rules/windows/registry/registry_set/registry_set_service_start_type_disabled_by_uncommon_process/info.yml
