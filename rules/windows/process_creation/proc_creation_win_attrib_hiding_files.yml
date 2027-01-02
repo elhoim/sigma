@@ -28,6 +28,5 @@ detection:
         ParentCommandLine: 'C:\\WINDOWS\\system32\\\*.bat'
     condition: all of selection_* and not 1 of filter_main_* and not 1 of filter_optional_*
 falsepositives:
-    - IgfxCUIService.exe hiding *.cui files via .bat script (attrib.exe a child of cmd.exe and igfxCUIService.exe is the parent of the cmd.exe)
-    - Msiexec.exe hiding desktop.ini
+    - Unknown
 level: medium
