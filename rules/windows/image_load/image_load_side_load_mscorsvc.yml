@@ -8,8 +8,6 @@ author: Wietze Beukema
 date: 2024-07-11
 modified: 2025-02-26
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001

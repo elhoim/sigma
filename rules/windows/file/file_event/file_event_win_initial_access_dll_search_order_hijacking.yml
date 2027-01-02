@@ -8,8 +8,6 @@ references:
 author: Tim Rauch (rule), Elastic (idea)
 date: 2022-10-21
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1566

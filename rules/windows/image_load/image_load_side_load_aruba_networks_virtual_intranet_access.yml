@@ -8,8 +8,6 @@ author: Nasreddine Bencherchali (Nextron Systems)
 date: 2023-01-22
 modified: 2023-03-15
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001

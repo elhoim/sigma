@@ -7,8 +7,6 @@ references:
 author: '@SerkinValery'
 date: 2023-06-08
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001

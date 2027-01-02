@@ -10,8 +10,6 @@ author: Dimitrios Slamaris
 date: 2017-05-15
 modified: 2022-12-25
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001

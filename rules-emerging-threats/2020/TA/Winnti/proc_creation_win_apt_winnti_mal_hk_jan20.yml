@@ -8,8 +8,6 @@ author: Florian Roth (Nextron Systems), Markus Neis
 date: 2020-02-01
 modified: 2021-11-27
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001

@@ -10,8 +10,6 @@ author: Swachchhanda Shrawan Poudel
 date: 2024-10-06
 modified: 2025-08-18
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
     - attack.execution
     - attack.stealth
     - attack.t1574.001
