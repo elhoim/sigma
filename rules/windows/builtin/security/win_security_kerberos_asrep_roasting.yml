@@ -10,6 +10,9 @@ references:
 author: ANosir
 date: 2025-05-22
 modified: 2025-07-04
+tags:
+    - attack.credential-access
+    - attack.t1558.004
 logsource:
     product: windows
     service: security
