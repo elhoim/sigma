@@ -2,18 +2,19 @@ title: Cleartext Protocol Usage Via Netflow
 id: 7e4bfe58-4a47-4709-828d-d86c78b7cc1f
 status: stable
 description: |
-  Ensure that all account usernames and authentication credentials are transmitted across networks using encrypted channels
-  Ensure that an encryption is used for all sensitive information in transit.
-  Ensure that an encrypted channels is used for all administrative account access.
+    Detects network flows to ports of protocols that transmit data in cleartext.
+    It supports the compliance controls requiring that account usernames and authentication credentials, all sensitive information in transit and all administrative account access use encrypted channels.
 references:
     - https://www.cisecurity.org/controls/cis-controls-list/
     - https://www.pcisecuritystandards.org/documents/PCI_DSS_v3-2-1.pdf
     - https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.04162018.pdf
 author: Alexandr Yampolskyi, SOC Prime
 date: 2019-03-26
-modified: 2022-11-18
+modified: 2026-11-13
 tags:
     - attack.credential-access
+    - attack.discovery
+    - attack.t1040
     # - CSC4
     # - CSC4.5
     # - CSC14
@@ -79,5 +80,6 @@ detection:
             - 5904
     condition: selection
 falsepositives:
-    - Unknown
+    - Encrypted sessions on these ports, where TLS is negotiated in-band (e.g. TLS-enabled MSSQL, MySQL, MongoDB or Oracle sessions) or the service is configured for TLS on a non-standard port (e.g. HTTPS on 8080)
+    - Legitimate use of cleartext services on these ports in environments where it is accepted
 level: low
