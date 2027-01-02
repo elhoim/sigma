@@ -1,0 +1,38 @@
+title: Potential Exchange Online Transport Rule Redirecting Or Copying Mail
+id: 9a3af666-9815-4ddb-8ab0-5a79e6f33494
+status: experimental
+description: |
+    Detects the creation or modification of an Exchange Online mail flow (transport) rule that adds recipients to, copies, blind copies or redirects messages, or that sends an incident report with the original message attached.
+    Adversaries may use such rules to collect email of the whole organization by silently sending copies to an address they control.
+references:
+    - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps
+    - https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-transportrule?view=exchange-ps
+    - https://www.splunk.com/en_us/blog/security/hunting-m365-invaders-dissecting-email-collection-techniques.html
+author: elhoim
+date: 2026-10-15
+tags:
+    - attack.collection
+    - attack.t1114.003
+logsource:
+    service: audit
+    product: m365
+    definition: "Requirements: The 'Parameters' field is a list of dict. A correct mapping to the 'Value' field inside is recommended to avoid greedy search"
+detection:
+    selection_operation:
+        Operation:
+            - 'New-TransportRule'
+            - 'Set-TransportRule'
+    selection_action_copy:
+        Parameters|contains:
+            - 'AddToRecipients'
+            - 'CopyTo' # Also covers BlindCopyTo
+            - 'RedirectMessageTo'
+    selection_action_report:
+        Parameters|contains|all:
+            - 'GenerateIncidentReport'
+            - 'AttachOriginalMail'
+    condition: selection_operation and 1 of selection_action_*
+falsepositives:
+    - Legitimate journaling, compliance or mail routing rules
+    - Data loss prevention rules that send incident reports including the original message to a compliance mailbox
+level: medium
