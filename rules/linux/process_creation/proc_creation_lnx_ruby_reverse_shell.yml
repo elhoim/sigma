@@ -1,14 +1,16 @@
 title: Potential Ruby Reverse Shell
 id: b8bdac18-c06e-4016-ac30-221553e74f59
 status: test
-description: Detects execution of ruby with the "-e" flag and calls to "socket" related functions. This could be an indication of a potential attempt to setup a reverse shell
+description: Detects execution of ruby with the "-e" flag and calls to "socket" related functions together with a shell name or an "IO.popen" command loop. This could be an indication of a potential attempt to setup a reverse shell
 references:
     - https://pentestmonkey.net/cheat-sheet/shells/reverse-shell-cheat-sheet
     - https://www.revshells.com/
 author: '@d4ns4n_'
 date: 2023-04-07
+modified: 2026-12-30
 tags:
     - attack.execution
+    - attack.t1059.004
 logsource:
     category: process_creation
     product: linux
@@ -28,6 +30,25 @@ detection:
             - ' pdksh'
             - ' sh'
             - ' tcsh'
+            # The shell is often preceded by a path or a quote in the payload, e.g. exec "bash -i" or exec sprintf("/bin/sh -i ...")
+            - '"ash'
+            - '"bash'
+            - '"bsh'
+            - '"csh'
+            - '"ksh'
+            - '"pdksh'
+            - '"sh'
+            - '"tcsh'
+            - '/ash'
+            - '/bash'
+            - '/bsh'
+            - '/csh'
+            - '/ksh'
+            - '/pdksh'
+            - '/sh'
+            - '/tcsh'
+            # Command loop that runs every line received on the socket without naming a shell, e.g. IO.popen($_,?r){|io|c.print io.read}
+            - 'IO.popen'
     condition: selection
 falsepositives:
     - Unknown
