@@ -16,8 +16,9 @@ author: Nasreddine Bencherchali (Nextron Systems), Karneades / Markus Neis, Jonh
 date: 2022-06-09
 modified: 2023-11-09
 tags:
-    - attack.execution
+    - attack.command-and-control
     - attack.stealth
+    - attack.t1105
     - attack.t1218
 logsource:
     category: process_creation

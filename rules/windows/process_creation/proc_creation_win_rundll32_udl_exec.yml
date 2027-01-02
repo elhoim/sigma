@@ -9,11 +9,12 @@ references:
 author: '@kostastsale'
 date: 2024-08-16
 tags:
-    - attack.execution
     - attack.command-and-control
+    - attack.execution
     - attack.stealth
-    - attack.t1218.011
     - attack.t1071
+    - attack.t1204.002
+    - attack.t1218.011
 logsource:
     category: process_creation
     product: windows
@@ -33,3 +34,4 @@ detection:
 falsepositives:
     - UDL files serve as a convenient and flexible tool for managing and testing database connections in various development and administrative scenarios.
 level: medium
+regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_rundll32_udl_exec/info.yml
