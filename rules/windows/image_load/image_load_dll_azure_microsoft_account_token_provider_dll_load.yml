@@ -10,11 +10,8 @@ author: Den Iuzvyk
 date: 2020-07-15
 modified: 2023-04-18
 tags:
-    - attack.persistence
-    - attack.privilege-escalation
-    - attack.execution
-    - attack.stealth
-    - attack.t1574.001
+    - attack.credential-access
+    - attack.t1528
 logsource:
     category: image_load
     product: windows
