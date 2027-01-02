@@ -9,11 +9,8 @@ author: Ivan Dyachkov, Yulia Fomina, oscd.community
 date: 2020-10-07
 modified: 2021-11-27
 tags:
-    - attack.privilege-escalation
-    - attack.persistence
-    - attack.execution
     - attack.stealth
-    - attack.t1574
+    - attack.t1218
 logsource:
     category: process_creation
     product: windows
@@ -27,3 +24,4 @@ detection:
 falsepositives:
     - Unknown
 level: medium
+regression_tests_path: regression_data/rules/windows/process_creation/proc_creation_win_registry_cimprovider_dll_load/info.yml
